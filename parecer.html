@@ -44,7 +44,7 @@ h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:linear-g
 .ai-table th{background:var(--chip);color:var(--ink);text-align:left;font-size:.85rem;padding:11px 13px}
 .ai-table td{border-top:1px solid var(--line);padding:11px 13px;vertical-align:top}
 .ai-table td.campo{font-weight:700;font-size:.92rem;line-height:1.4;width:34%}
-.ai-table textarea{min-height:92px;padding:10px 11px;font-size:.95rem;line-height:1.45}
+.ai-table textarea{min-height:114px;padding:10px 11px;font-size:.95rem;line-height:1.55;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 @media(max-width:560px){
   .ai-table,.ai-table tbody,.ai-table tr,.ai-table td{display:block;width:100%}
   .ai-table thead{display:none}
@@ -88,8 +88,8 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .sheet{background:var(--sheet);color:var(--sheet-ink);border-radius:6px;box-shadow:var(--shadow);
   padding:0 0 26px;overflow:hidden;font-family:Georgia,"Times New Roman",serif}
 .sheet .strip{height:10px;background:linear-gradient(90deg,#3f51b5 0 26%,#9a93c9 26% 32%,#f7ecc8 32% 47%,#f6c453 47% 63%,#ef5350 63% 78%,#3f51b5 78% 100%)}
-.sheet .inner{padding:16px 20px 0}
-@media(min-width:640px){.sheet .inner{padding:20px 40px 0}}
+.sheet .inner{padding:18px 18px 4px}
+@media(min-width:640px){.sheet .inner{padding:24px 48px 6px}}
 .sheet-head{display:flex;align-items:center;gap:10px;text-align:center}
 .sheet-head img{width:54px;height:54px;object-fit:contain;flex:0 0 auto}
 @media(min-width:640px){.sheet-head img{width:70px;height:70px}}
@@ -100,19 +100,19 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .ident{margin-top:14px;font-size:.95rem;line-height:1.65;border-top:1.5px solid #3949ab;border-bottom:1.5px solid #3949ab;padding:9px 2px}
 .ident .cmei{text-align:center;font-weight:700}
 .ident b{font-weight:700}
-.eixos{margin:12px 0 0;font-size:.95rem}
-.sheet p{font-size:1rem;line-height:1.62;text-align:justify;text-justify:inter-word;margin:0 0 10px;hyphens:auto}
-.sheet p.intro{margin-top:12px}
-.sheet h3{font-size:1rem;margin:16px 0 6px;text-align:left}
-.sheet .inserted{background:#f3efff;border-radius:4px}
+.eixos{margin:14px 0 0;font-size:.98rem}
+.sheet p{font-size:1.02rem;line-height:1.72;text-align:justify;text-justify:inter-word;margin:0 0 12px;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.sheet p.intro{margin-top:14px}
+.sheet h3{font-size:1.06rem;line-height:1.4;margin:22px 0 9px;text-align:left;color:#3949ab;padding-bottom:5px;border-bottom:1.5px solid #c5cae9}
+.sheet .inserted{background:#f3efff;border-radius:6px;padding:8px 10px;margin-left:-10px;margin-right:-10px}
 .sheet p.aspect{margin-bottom:12px}
 .sheet .marks{display:block;font-size:.85em;color:#444;margin-top:2px}
 /* tabelas do parecer original: identificação (cima), aspectos e assinaturas (baixo) */
-.sheet table.doc{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:.95rem;line-height:1.45}
+.sheet table.doc{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:.97rem;line-height:1.55}
 .sheet table.doc th,.sheet table.doc td{border:1px solid #3949ab;padding:7px 9px;vertical-align:top;text-align:left}
 .sheet table.doc td.cmei{text-align:center;font-weight:700}
 .sheet table.doc th{background:#e8eaf6;font-weight:700}
-.sheet table.aspectos td.aspecto{text-align:justify;text-justify:inter-word;hyphens:auto}
+.sheet table.aspectos td.aspecto{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;line-height:1.6}
 .sheet table.aspectos th.marca,.sheet table.aspectos td.marca{text-align:center;width:15%}
 .sheet table.aspectos td.marca{white-space:nowrap}
 .sheet table.aspectos{table-layout:fixed}
@@ -130,7 +130,10 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .sheet table.assin td{border:0;padding:26px 0 0}
 .sheet table.assin .linha{border-top:1px solid #333;width:min(320px,85%);padding-top:5px;font-size:.82rem;text-align:left}
 @media print{
+  @page{size:A4;margin:14mm}
   body{background:#fff} main{padding:0;max-width:none}
+  .sheet .inner{padding:4mm 3mm 0}
+  .sheet p{font-size:11pt;line-height:1.65}
   .card:not(#result),#result>h2,.actions,.hint{display:none!important}
   #result{display:block!important;border:0;box-shadow:none;padding:0;margin:0}
   .sheet{box-shadow:none;border-radius:0} .sheet .inserted{background:transparent}
@@ -156,7 +159,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 
     <label class="flabel" for="desc">Digite sobre o estudante</label>
     <textarea id="desc" placeholder="Ex.: É carinhosa, compartilha os brinquedos, corre e pula no parque, adora pintar e ouvir histórias, já fala frases curtas e conta até cinco."></textarea>
-    <p class="hint">Escreva como você fala no dia a dia, mesmo com erros de escrita. Ao tocar em OK, a IA reescreve o que você descreveu em palavras pedagógicas, de acordo com a BNCC, acrescentando sobre o estudante em cada campo de experiência, sem modificar o corpo do texto do modelo.</p>
+    <p class="hint">Escreva como você fala no dia a dia, mesmo com erros de escrita. Ao tocar em OK, a IA reescreve o que você descreveu em palavras pedagógicas, de acordo com a BNCC, acrescentando sobre o estudante em cada campo de experiência, sem modificar o corpo do texto do modelo. Se a criança ainda não faz alguma coisa, escreva “não” normalmente — por exemplo, “não compartilha os brinquedos”: o parecer registra isso como aprendizagem em processo, sem trocar o sentido do que você escreveu.</p>
 
     <div class="grid2">
       <div>
@@ -309,80 +312,201 @@ $("desc").addEventListener("input", function(){
   }
 });
 
-/* Frases pedagógicas por característica observada.
-   {N}=nome  {a}=a/o  {ela}=ela/ele  {dela}=dela/dele */
-var RULES = [
+/* Frases pedagógicas por característica observada, com leitura de negação.
+   Cada tema tem duas frases: a primeira para quando a característica é
+   afirmada e a segunda para quando ela é negada ou está em processo
+   (não, nunca, ainda não, tem dificuldade, evita, recusa, pouco,
+   raramente...). Uma negação nunca vira afirmação positiva, e se houver
+   afirmação e negação sobre o mesmo tema, vale a última menção.
+   {N}=nome  {a}=a/o  {ela}=ela/ele  {dela}=dela/dele
+   Formato: [campo BNCC, tema, padrão afirmado, padrão em processo,
+             frase afirmada, frase em processo] */
+var TOPICS = [
  /* 0 — O eu, o outro e o nós */
- [0,/carinh|afetuos|abra[cs]|beija|demonstra afeto|gosta de abraco/,"{N} demonstra afeto nas relações, buscando o contato com colegas e adultos por meio de gestos de carinho e acolhimento."],
- [0,/compartilh|conpartilh|divide (os |o |a )?(brinquedo|material|objeto)|empresta/,"Nas brincadeiras, {N} compartilha brinquedos e materiais com os colegas, vivenciando atitudes de partilha e cooperação."],
- [0,/nao (gosta de )?(compartilhar|dividir|emprestar)|dificuldade (em|para) (compartilhar|dividir)|pega (o|os) brinquedo/,"{N} encontra-se em processo de aprendizagem da partilha, sendo mediad{a} nas situações de disputa por brinquedos e materiais."],
- [0,/timid|vergonha|retraid|mais quiet|quietinh|observa antes|vergonhos/,"{N} apresenta um perfil mais reservado, observando as situações antes de participar e ampliando gradativamente sua interação com o grupo."],
- [0,/sociavel|faz amigos|brinca com (todos|os colegas|as criancas)|interage (bem|muito)|se relaciona bem/,"{N} interage com facilidade com colegas e adultos, participando das brincadeiras coletivas e fortalecendo seus vínculos com o grupo."],
- [0,/chora (na|ao|quando)|dificuldade na adaptacao|adaptacao|sente falta|saudade|quer a mae|chora para/,"Nos momentos de chegada e de transição, {N} ainda busca segurança junto aos adultos, sendo acolhid{a} para fortalecer gradativamente seu sentimento de pertencimento ao grupo."],
- [0,/ajuda (os |as )?(colegas|amigos|outros)|cuida (dos|das) colegas|preocupa/,"{N} demonstra atitudes de cuidado com os colegas, oferecendo ajuda e percebendo as necessidades do outro nas vivências cotidianas."],
- [0,/espera (a|sua) vez|respeita (os )?combinados|segue (as )?regras|entende os combinados/,"{N} vem compreendendo os combinados de convivência, aguardando sua vez e participando das propostas coletivas com respeito ao grupo."],
- [0,/morde|bate (nos|nas|no|na)|empurra|conflito|briga/,"Nas situações de conflito, {N} conta com a mediação dos adultos para expressar seus sentimentos por meio da linguagem e construir formas respeitosas de convivência."],
- [0,/lider|organiza a brincadeira|comanda|inicia as brincadeiras/,"{N} demonstra iniciativa nas brincadeiras coletivas, propondo enredos e convidando os colegas a participar."],
- [0,/independente|autonom|faz sozinh|quer fazer sozinh/,"{N} demonstra crescente autonomia nas vivências cotidianas, buscando realizar as atividades por si e solicitando ajuda quando necessário."],
- [0,/expressa (os )?sentimentos|diz o que sente|nomeia (as )?emocoes|fala quando esta (triste|brava|bravo|feliz)/,"{N} expressa sentimentos e emoções nas interações, nomeando o que sente e reconhecendo também as manifestações dos colegas."],
+ [0,"carinho",/carinh|afetuos|abra[cs]|beija|demonstra afeto/,null,
+  "{N} demonstra afeto nas relações, buscando o contato com colegas e adultos por meio de gestos de carinho e acolhimento.",
+  "{N} vem construindo gradativamente seus vínculos com colegas e adultos, sendo acolhid{a} nas interações para expressar afeto e confiança em seu próprio ritmo."],
+ [0,"compartilha",/compartilh|conpartilh|\bdivide\b|dividir|empresta|emprestar/,/pega (o|os|a|as) brinquedos? (dos|das|do|da) colegas|disputa (os |o )?brinquedos?|briga (pelos|pelo|por) brinquedos?/,
+  "Nas brincadeiras, {N} compartilha brinquedos e materiais com os colegas, vivenciando atitudes de partilha e cooperação.",
+  "{N} encontra-se em processo de aprendizagem quanto à partilha de brinquedos e materiais, necessitando da mediação da professora nas situações de brincadeira coletiva."],
+ [0,"sociabilidade",/timid|vergonha|retraid|mais quiet|quietinh|observa antes|vergonhos/,/sociavel|faz amigos|interage|se relaciona bem/,
+  "{N} apresenta um perfil mais reservado, observando as situações antes de participar e ampliando gradativamente sua interação com o grupo.",
+  "{N} interage com facilidade com colegas e adultos, participando das brincadeiras coletivas e fortalecendo seus vínculos com o grupo."],
+ [0,"adaptacao",/chora (na|ao|quando|para)|dificuldade na adaptacao|sente falta|saudade|quer a mae|nao quer entrar|resiste a entrar/,/gosta da escola|gosta de vir|vem feliz|chega feliz|entra feliz|adaptou|adaptad[ao]/,
+  "Nos momentos de chegada e de transição, {N} ainda busca segurança junto aos adultos, sendo acolhid{a} para fortalecer gradativamente seu sentimento de pertencimento ao grupo.",
+  "{N} demonstra bem-estar no ambiente escolar, participando das vivências com confiança e sentimento de pertencimento ao grupo."],
+ [0,"ajuda",/ajuda (os |as )?(colegas|amigos|outros)|cuida (dos|das) colegas|preocupa/,null,
+  "{N} demonstra atitudes de cuidado com os colegas, oferecendo ajuda e percebendo as necessidades do outro nas vivências cotidianas.",
+  "{N} vem sendo incentivad{a} a cooperar com os colegas nas vivências cotidianas, percebendo gradativamente as necessidades do outro com a mediação dos adultos."],
+ [0,"combinados",/espera (a|sua) vez|respeita (os )?combinados|segue (as )?regras|entende os combinados/,/impaciente/,
+  "{N} vem compreendendo os combinados de convivência, aguardando sua vez e participando das propostas coletivas com respeito ao grupo.",
+  "{N} encontra-se em processo de aprendizagem dos combinados de convivência, contando com a mediação da professora para aguardar sua vez e participar das propostas coletivas."],
+ [0,"conflito",/morde|bate (nos|nas|no|na|em)|empurra (os|as|o|a) (colegas|amigos|criancas|outros)|briga (com|muito|pelos|pelo)|se envolve em conflitos|muitos conflitos/,/resolve (os )?conflitos|convive (bem|com respeito)/,
+  "Nas situações de conflito, {N} conta com a mediação dos adultos para expressar seus sentimentos por meio da linguagem e construir formas respeitosas de convivência.",
+  "{N} convive com os colegas de forma respeitosa, buscando o diálogo e a mediação dos adultos para resolver situações de conflito."],
+ [0,"iniciativa",/lider|organiza a brincadeira|comanda|inicia as brincadeiras|propoe brincadeiras/,null,
+  "{N} demonstra iniciativa nas brincadeiras coletivas, propondo enredos e convidando os colegas a participar.",
+  "{N} vem sendo incentivad{a} a propor brincadeiras e participar das decisões do grupo, ampliando gradativamente sua iniciativa nas vivências coletivas."],
+ [0,"autonomia",/independente|autonom|faz sozinh|quer fazer sozinh/,/dependente|precisa de ajuda para tudo/,
+  "{N} demonstra crescente autonomia nas vivências cotidianas, buscando realizar as atividades por si e solicitando ajuda quando necessário.",
+  "{N} encontra-se em processo de construção de sua autonomia, contando com o apoio e a mediação dos adultos nas vivências cotidianas."],
+ [0,"sentimentos",/expressa (os )?sentimentos|diz o que sente|nomeia (as )?emocoes|fala quando esta (triste|brava|bravo|feliz)/,/guarda (o que sente|os sentimentos)/,
+  "{N} expressa sentimentos e emoções nas interações, nomeando o que sente e reconhecendo também as manifestações dos colegas.",
+  "{N} vem sendo mediad{a} para expressar sentimentos e emoções nas interações, ampliando gradativamente suas formas de comunicar o que sente."],
+ [0,"participa",/participa|participativ/,/fica de fora|se isola|isolad[ao]/,
+  "{N} participa das propostas e das brincadeiras coletivas com envolvimento, interagindo com colegas e adultos nas vivências do grupo.",
+  "{N} vem sendo incentivad{a} a participar das propostas e das brincadeiras coletivas, ampliando gradativamente seu envolvimento com o grupo, com a mediação da professora."],
+ [0,"brinca-sozinha",/brinca sozinh|prefere ficar sozinh|gosta de ficar sozinh|brinca isolad|brinca pouco/,/brinca (junto|com os colegas|com as criancas|com os amigos)/,
+  "{N} também vivencia momentos de brincadeira individual, explorando materiais em seu próprio ritmo, e vem ampliando gradativamente sua participação nas brincadeiras com os colegas.",
+  "{N} demonstra interesse pelas brincadeiras com os colegas, participando das vivências coletivas com envolvimento e fortalecendo seus vínculos com o grupo."],
+ [0,"desculpas",/pede desculpas|reconhece o erro|percebe quando machuca/,null,
+  "{N} vem percebendo as consequências de suas atitudes nas relações, buscando reparar situações de conflito com a mediação dos adultos.",
+  "{N} encontra-se em processo de perceber as consequências de suas atitudes nas relações, contando com a mediação dos adultos nas situações de conflito."],
  /* 1 — Corpo, gestos e movimentos */
- [1,/\bcorre|correndo|correr|corendo|\bcore\b/,"{N} desloca-se com segurança pelos espaços, correndo e explorando diferentes velocidades nas brincadeiras corporais."],
- [1,/\bpula|pulando|salta|saltando|pular|pulano/,"{N} experimenta saltos e pulos nas propostas corporais, ampliando seu equilíbrio e sua coordenação motora ampla."],
- [1,/sobe|escala|trepa|desce (do|da|no|na)/,"{N} enfrenta desafios corporais como subir e descer de equipamentos e obstáculos, demonstrando confiança em seus movimentos."],
- [1,/escorrega|escorregador|balanco|balanca|gangorra/,"{N} vivencia com prazer os brinquedos do parque, como escorregador e balanço, explorando movimentos e sensações corporais."],
- [1,/engatinha|engatinhando/,"{N} desloca-se engatinhando pelos espaços, explorando o ambiente e alcançando objetos de seu interesse."],
- [1,/anda|andando|caminha|primeiros passos|ficou de pe|fica de pe/,"{N} vem ampliando suas possibilidades de deslocamento, experimentando ficar de pé e dar passos com crescente segurança."],
- [1,/equilibrio|equilibra/,"{N} vem desenvolvendo seu equilíbrio nas brincadeiras corporais, experimentando diferentes posições e apoios."],
- [1,/come sozinh|usa (a )?colher|segura (a )?colher|bebe no copo|usa copo|alimenta-se sozinh/,"Nos momentos de alimentação, {N} utiliza os utensílios com crescente autonomia, participando ativamente desse cuidado consigo."],
- [1,/lava (as )?maos|escova (os )?dentes|higiene|se limpa/,"{N} participa dos momentos de higiene, como lavar as mãos e escovar os dentes, construindo hábitos de cuidado com o próprio corpo."],
- [1,/tira (o )?sapato|veste|se veste|troca de roupa|coloca (o )?sapato/,"{N} participa dos momentos de vestuário, buscando tirar e colocar peças de roupa e calçados com crescente autonomia."],
- [1,/fralda|desfralde|banheiro|vaso sanitario|penico|faz xixi/,"{N} vivencia o processo de controle dos esfíncteres com acolhimento, participando dos momentos de higiene conforme sua prontidão."],
- [1,/segura (o )?lapis|pega (o )?lapis|pinca|coordenacao motora fina|motora fina/,"{N} aperfeiçoa os movimentos das mãos ao segurar instrumentos gráficos e manipular pequenos materiais, ampliando sua coordenação motora fina."],
- [1,/tesoura|recorta|recortar/,"{N} explora o uso da tesoura com acompanhamento, aperfeiçoando suas habilidades manuais nas propostas de recorte."],
- [1,/rasga|amassa|enrola (o )?papel/,"{N} explora ações como rasgar, amassar e enrolar papéis, ampliando o controle e a força dos movimentos das mãos."],
- [1,/dorme|sono|descanso|soneca/,"Nos momentos de descanso, {N} acomoda-se com tranquilidade, respeitando o ritmo de sono próprio de sua faixa etária."],
- [1,/agitad|nao para|muita energia|inquiet/,"{N} demonstra grande disposição corporal, buscando movimentar-se e explorar os espaços nas vivências propostas."],
+ [1,"corre",/\bcorre\b|correndo|correr|corendo|\bcore\b/,null,
+  "{N} desloca-se com segurança pelos espaços, correndo e explorando diferentes velocidades nas brincadeiras corporais.",
+  "{N} vem ampliando suas possibilidades de deslocamento pelos espaços, explorando movimentos e diferentes velocidades com a mediação dos adultos, respeitando seu ritmo."],
+ [1,"pula",/\bpula\b|pulando|salta|saltando|pular|pulano|\bpulos?\b/,null,
+  "{N} experimenta saltos e pulos nas propostas corporais, ampliando seu equilíbrio e sua coordenação motora ampla.",
+  "{N} encontra-se em processo de experimentação de saltos e pulos nas propostas corporais, contando com apoio e mediação para ampliar seu equilíbrio e sua coordenação motora ampla."],
+ [1,"sobe",/\bsobe\b|subir|escala|trepa|\bdesce\b|descer/,null,
+  "{N} enfrenta desafios corporais como subir e descer de equipamentos e obstáculos, demonstrando confiança em seus movimentos.",
+  "{N} vem sendo incentivad{a}, com acolhimento e mediação, a enfrentar desafios corporais como subir e descer de equipamentos e obstáculos, construindo confiança em seus movimentos."],
+ [1,"parque",/escorrega|escorregador|balanco|balanca|gangorra|\bparque\b/,null,
+  "{N} vivencia com prazer os brinquedos do parque, como escorregador e balanço, explorando movimentos e sensações corporais.",
+  "{N} vem sendo incentivad{a}, com acolhimento e mediação, a vivenciar os brinquedos do parque e as brincadeiras corporais, explorando movimentos e sensações em seu próprio ritmo."],
+ [1,"engatinha",/engatinha|engatinhando/,null,
+  "{N} desloca-se engatinhando pelos espaços, explorando o ambiente e alcançando objetos de seu interesse.",
+  "{N} encontra-se em processo de ampliação de seus deslocamentos pelos espaços, contando com apoio e mediação para explorar o ambiente e alcançar objetos de seu interesse."],
+ [1,"anda",/\banda\b|andando|andar|caminha|primeiros passos|ficou de pe|fica de pe|ficar de pe/,null,
+  "{N} vem ampliando suas possibilidades de deslocamento, experimentando ficar de pé e dar passos com crescente segurança.",
+  "{N} encontra-se em processo de ampliação de suas possibilidades de deslocamento, contando com apoio e mediação para experimentar ficar de pé e dar passos, respeitando seu ritmo."],
+ [1,"equilibrio",/equilibrio|equilibra/,null,
+  "{N} vem desenvolvendo seu equilíbrio nas brincadeiras corporais, experimentando diferentes posições e apoios.",
+  "{N} encontra-se em processo de desenvolvimento de seu equilíbrio nas brincadeiras corporais, experimentando diferentes posições e apoios com a mediação dos adultos."],
+ [1,"come-autonomia",/come sozinh|usa (a )?colher|segura (a )?colher|bebe no copo|usa copo|alimenta-se sozinh|come com colher/,/come com ajuda|precisa de ajuda para comer|alimenta-se com ajuda/,
+  "Nos momentos de alimentação, {N} utiliza os utensílios com crescente autonomia, participando ativamente desse cuidado consigo.",
+  "Nos momentos de alimentação, {N} encontra-se em processo de construção de sua autonomia no uso dos utensílios, contando com o apoio e a mediação da professora."],
+ [1,"higiene",/lava (as )?maos|escova (os )?dentes|\bhigiene\b|se limpa|lava o rosto/,null,
+  "{N} participa dos momentos de higiene, como lavar as mãos e escovar os dentes, construindo hábitos de cuidado com o próprio corpo.",
+  "{N} vem sendo incentivad{a} a participar dos momentos de higiene, como lavar as mãos e escovar os dentes, construindo gradativamente hábitos de cuidado com o próprio corpo, com a mediação dos adultos."],
+ [1,"vestuario",/tira (o )?sapato|se veste|\bveste\b|vestir|troca de roupa|coloca (o )?sapato|tira a roupa|coloca a roupa/,null,
+  "{N} participa dos momentos de vestuário, buscando tirar e colocar peças de roupa e calçados com crescente autonomia.",
+  "{N} encontra-se em processo de construção de sua autonomia nos momentos de vestuário, contando com o apoio dos adultos para tirar e colocar peças de roupa e calçados."],
+ [1,"banheiro",/usa (o )?banheiro|usa o vaso|vaso sanitario|penico|pede para ir ao banheiro|desfrald|sem fralda/,/usa fralda|faz xixi na roupa|escapa xixi|faz coco na roupa/,
+  "{N} vivencia com crescente autonomia os momentos de higiene e o uso do banheiro, conforme sua prontidão e com o acompanhamento dos adultos.",
+  "{N} vivencia o processo de controle dos esfíncteres com acolhimento, participando dos momentos de higiene e do uso do banheiro conforme sua prontidão, com a mediação da professora."],
+ [1,"pinca",/segura (o )?lapis|pega (o )?lapis|\bpinca\b|coordenacao motora fina|motora fina|segura o giz/,null,
+  "{N} aperfeiçoa os movimentos das mãos ao segurar instrumentos gráficos e manipular pequenos materiais, ampliando sua coordenação motora fina.",
+  "{N} encontra-se em processo de aperfeiçoamento dos movimentos das mãos ao segurar instrumentos gráficos e manipular pequenos materiais, contando com a mediação dos adultos para ampliar sua coordenação motora fina."],
+ [1,"tesoura",/tesoura|recorta|recortar/,null,
+  "{N} explora o uso da tesoura com acompanhamento, aperfeiçoando suas habilidades manuais nas propostas de recorte.",
+  "{N} vem sendo incentivad{a} a explorar o uso da tesoura com acompanhamento, aperfeiçoando gradativamente suas habilidades manuais nas propostas de recorte."],
+ [1,"rasga",/rasga|amassa|enrola (o )?papel/,null,
+  "{N} explora ações como rasgar, amassar e enrolar papéis, ampliando o controle e a força dos movimentos das mãos.",
+  "{N} vem sendo incentivad{a} a explorar ações como rasgar, amassar e enrolar papéis, ampliando gradativamente o controle e a força dos movimentos das mãos."],
+ [1,"dorme",/\bdorme\b|dormindo|dormir|sono tranquilo|descansa bem|dorme bem/,/sono agitado|acorda chorando|dificuldade para dormir|nao quer dormir/,
+  "Nos momentos de descanso, {N} acomoda-se com tranquilidade, respeitando o ritmo de sono próprio de sua faixa etária.",
+  "Nos momentos de descanso, {N} vem sendo acolhid{a} para acomodar-se com tranquilidade, encontrando-se em processo de adaptação à rotina do sono, respeitando seu ritmo."],
+ [1,"agitacao",/agitad|nao para|muita energia|inquiet/,/tranquil[ao]|calm[ao]|seren[ao]/,
+  "{N} demonstra grande disposição corporal, buscando movimentar-se e explorar os espaços nas vivências propostas.",
+  "{N} vivencia as propostas com tranquilidade, explorando os espaços e as brincadeiras em um ritmo sereno."],
+ [1,"bola",/chuta|joga (a )?bola|pega (a )?bola|arremessa|\bbola\b|futebol/,null,
+  "{N} participa de brincadeiras com bola, explorando ações de chutar, lançar e receber, ampliando sua coordenação motora ampla.",
+  "{N} vem sendo incentivad{a} a participar de brincadeiras com bola, explorando ações de chutar, lançar e receber com a mediação dos adultos."],
+ [1,"come-aceitacao",/come (bem|tudo|de tudo)|alimenta-se bem|aceita (os )?alimentos|experimenta (os )?alimentos/,/come pouco|nao come(?!\s+sozinh)|recusa (a )?comida|recusa comer|recusa (os )?alimentos|seletiv|dificuldade para comer/,
+  "Nos momentos de alimentação, {N} aceita os alimentos oferecidos e experimenta novos sabores, construindo hábitos alimentares saudáveis.",
+  "Nos momentos de alimentação, {N} vem sendo incentivad{a} a experimentar os alimentos oferecidos, respeitando-se seu ritmo e suas preferências."],
  /* 2 — Traços, sons, cores e formas */
- [2,/pinta|pintura|pintando|tinta|pimta/,"{N} envolve-se nas propostas de pintura, explorando cores, gestos e diferentes suportes com interesse e expressão própria."],
- [2,/desenha|desenho|rabisca|rabisco|garatuja|risca|desenah/,"{N} produz marcas gráficas e desenhos, expressando suas ideias e vivências por meio do traço."],
- [2,/massinha|massa de modelar|argila|modela/,"{N} explora massa de modelar e argila, criando formas e percebendo texturas, volumes e possibilidades de transformação dos materiais."],
- [2,/canta|cantando|musica|musical|cancao|cancoes/,"{N} participa com entusiasmo das vivências musicais, cantando e acompanhando os ritmos das canções propostas."],
- [2,/danca|dancando|dancar/,"{N} expressa-se por meio da dança, movimentando o corpo ao ritmo das músicas e das brincadeiras cantadas."],
- [2,/instrumento|tambor|chocalho|pandeiro|violao/,"{N} explora instrumentos musicais convencionais e não convencionais, produzindo sons e percebendo suas diferentes qualidades."],
- [2,/cores|conhece as cores|nomeia as cores|cor (vermelha|azul|amarela|verde)/,"{N} reconhece e nomeia cores nas vivências cotidianas, relacionando-as aos objetos e às suas produções."],
- [2,/cola|colagem|colar/,"{N} participa de propostas de colagem, explorando materiais de diferentes texturas e compondo suas produções com autonomia crescente."],
- [2,/arte|artistico|cria|criativo|criativa|inventa/,"{N} demonstra criatividade em suas produções, inventando formas de expressão com os materiais oferecidos."],
+ [2,"pinta",/pinta|pintura|pintando|\btinta\b|pimta/,null,
+  "{N} envolve-se nas propostas de pintura, explorando cores, gestos e diferentes suportes com interesse e expressão própria.",
+  "{N} vem sendo convidad{a} a explorar as propostas de pintura, experimentando cores, gestos e diferentes suportes com a mediação da professora."],
+ [2,"desenha",/desenha|desenho|rabisca|rabisco|garatuja|\brisca\b|riscar|desenah|colorir|\bcolore\b/,null,
+  "{N} produz marcas gráficas e desenhos, expressando suas ideias e vivências por meio do traço.",
+  "{N} vem sendo incentivad{a} a produzir marcas gráficas e desenhos, expressando gradativamente suas ideias e vivências por meio do traço, com a mediação dos adultos."],
+ [2,"massinha",/massinha|massa de modelar|argila|modela|modelagem/,null,
+  "{N} explora massa de modelar e argila, criando formas e percebendo texturas, volumes e possibilidades de transformação dos materiais.",
+  "{N} vem sendo convidad{a} a explorar massa de modelar e argila, percebendo texturas, volumes e possibilidades de transformação dos materiais com a mediação da professora."],
+ [2,"musica",/canta|cantando|cantar|\bmusica\b|musical|cancao|cancoes/,null,
+  "{N} participa com entusiasmo das vivências musicais, cantando e acompanhando os ritmos das canções propostas.",
+  "{N} vem sendo incentivad{a} a participar das vivências musicais, escutando canções e explorando ritmos e sons com a mediação dos adultos."],
+ [2,"danca",/danca|dancando|dancar/,null,
+  "{N} expressa-se por meio da dança, movimentando o corpo ao ritmo das músicas e das brincadeiras cantadas.",
+  "{N} vem sendo incentivad{a} a expressar-se por meio da dança e das brincadeiras cantadas, movimentando o corpo ao ritmo das músicas com a mediação da professora."],
+ [2,"instrumento",/instrumento|tambor|chocalho|pandeiro|violao/,null,
+  "{N} explora instrumentos musicais convencionais e não convencionais, produzindo sons e percebendo suas diferentes qualidades.",
+  "{N} vem sendo convidad{a} a explorar instrumentos musicais convencionais e não convencionais, produzindo sons e percebendo suas diferentes qualidades com a mediação dos adultos."],
+ [2,"cores",/\bcores\b|conhece as cores|nomeia as cores|cor (vermelha|azul|amarela|verde)/,null,
+  "{N} reconhece e nomeia cores nas vivências cotidianas, relacionando-as aos objetos e às suas produções.",
+  "{N} encontra-se em processo de reconhecimento das cores nas vivências cotidianas, relacionando-as gradativamente aos objetos e às suas produções, com a mediação da professora."],
+ [2,"colagem",/\bcola\b|colagem|colar/,null,
+  "{N} participa de propostas de colagem, explorando materiais de diferentes texturas e compondo suas produções com autonomia crescente.",
+  "{N} vem sendo incentivad{a} a participar de propostas de colagem, explorando materiais de diferentes texturas com a mediação dos adultos."],
+ [2,"criatividade",/\bcria\b|criar|criativ|inventa|inventando/,null,
+  "{N} demonstra criatividade em suas produções, inventando formas de expressão com os materiais oferecidos.",
+  "{N} vem sendo estimulad{a} a criar e expressar-se com os materiais oferecidos, ampliando gradativamente suas possibilidades de produção."],
  /* 3 — Escuta, fala, pensamento e imaginação */
- [3,/fala (frases|bem|muito|bastante)|frases (curtas|completas|longas)|conversa|comunicativ|falante/,"{N} comunica-se oralmente com desenvoltura, formando frases e participando das conversas com colegas e adultos."],
- [3,/poucas palavras|fala pouco|ainda nao fala|nao fala|balbucia|balbuciando|sons e gestos|se comunica por gestos/,"{N} comunica desejos e necessidades por meio de gestos, expressões e vocalizações, ampliando gradativamente suas possibilidades de linguagem oral."],
- [3,/palavras novas|vocabulario|aprendeu (a )?falar|nomeia|fala o nome/,"{N} vem ampliando seu vocabulário, nomeando objetos, pessoas e situações do cotidiano com crescente clareza."],
- [3,/historia|historias|ouve (a )?historia|conta historia|reconta|livro|livros|leitura|istorias?/,"{N} demonstra interesse pelas histórias, escutando com atenção, manuseando livros e relacionando as ilustrações às narrativas."],
- [3,/pergunta|perguntas|curios|quer saber|por ?que/,"{N} demonstra curiosidade, formulando perguntas e hipóteses sobre o mundo ao seu redor nas vivências propostas."],
- [3,/faz de conta|imagina|imaginacao|brinca de (casinha|mercado|medico|escola)|fantasia/,"{N} envolve-se nas brincadeiras de faz de conta, criando enredos, assumindo papéis e exercitando sua imaginação."],
- [3,/entende (os )?comandos|compreende (o que|as orientacoes)|atende (ao|o) chamado|responde quando cham/,"{N} compreende as orientações e os comandos simples do cotidiano, respondendo às solicitações dos adultos."],
- [3,/imita|imitando|imitacao/,"{N} imita gestos, sons e ações de colegas e adultos, ampliando suas formas de comunicação e aprendizagem."],
- [3,/reconhece (o )?nome|reconhece (a )?letra|letras|escrita|escreve/,"{N} demonstra interesse pela linguagem escrita, reconhecendo gradativamente seu nome e as letras presentes no ambiente."],
+ [3,"fala",/fala (frases|bem|muito|bastante)|frases (curtas|completas|longas)|\bconversa\b|conversando|comunicativ|falante|\bfala\b|\bfalar\b/,/poucas palavras|fala pouco|ainda nao fala|nao fala|balbucia|balbuciando|sons e gestos|se comunica por gestos/,
+  "{N} comunica-se oralmente com desenvoltura, formando frases e participando das conversas com colegas e adultos.",
+  "{N} comunica desejos e necessidades por meio de gestos, expressões e vocalizações, ampliando gradativamente suas possibilidades de linguagem oral, com a mediação da professora."],
+ [3,"vocabulario",/palavras novas|vocabulario|aprendeu (a )?falar|nomeia (os |as )?(objetos|pessoas)|fala o nome|diz o nome/,null,
+  "{N} vem ampliando seu vocabulário, nomeando objetos, pessoas e situações do cotidiano com crescente clareza.",
+  "{N} encontra-se em processo de ampliação de seu vocabulário, nomeando gradativamente objetos, pessoas e situações do cotidiano com a mediação dos adultos."],
+ [3,"historia",/historia|historias|ouve (a )?historia|conta historia|reconta|\blivro\b|livros|leitura|istorias?/,null,
+  "{N} demonstra interesse pelas histórias, escutando com atenção, manuseando livros e relacionando as ilustrações às narrativas.",
+  "{N} vem sendo incentivad{a} a escutar histórias e manusear livros, relacionando gradativamente as ilustrações às narrativas, com a mediação da professora."],
+ [3,"perguntas",/pergunta|perguntas|curios|quer saber|por ?que/,null,
+  "{N} demonstra curiosidade, formulando perguntas e hipóteses sobre o mundo ao seu redor nas vivências propostas.",
+  "{N} vem sendo estimulad{a} a demonstrar curiosidade e formular perguntas e hipóteses sobre o mundo ao seu redor nas vivências propostas."],
+ [3,"fazdeconta",/faz de conta|imagina|imaginacao|brinca de (casinha|mercado|medico|escola)|\bcasinha\b|fantasia/,null,
+  "{N} envolve-se nas brincadeiras de faz de conta, criando enredos, assumindo papéis e exercitando sua imaginação.",
+  "{N} vem sendo incentivad{a} a envolver-se nas brincadeiras de faz de conta, criando enredos e assumindo papéis com a mediação dos adultos, exercitando gradativamente sua imaginação."],
+ [3,"comandos",/entende (os )?comandos|entende (as )?orientacoes|compreende (o que|as orientacoes)|atende (ao|o) chamado|responde quando cham/,/nao entende|nao compreende|nao atende/,
+  "{N} compreende as orientações e os comandos simples do cotidiano, respondendo às solicitações dos adultos.",
+  "{N} encontra-se em processo de compreensão das orientações e dos comandos simples do cotidiano, contando com a mediação da professora e com linguagem clara e acolhedora."],
+ [3,"imita",/\bimita\b|imitando|imitar|imitacao/,null,
+  "{N} imita gestos, sons e ações de colegas e adultos, ampliando suas formas de comunicação e aprendizagem.",
+  "{N} vem sendo estimulad{a} a imitar gestos, sons e ações de colegas e adultos, ampliando gradativamente suas formas de comunicação e aprendizagem."],
+ [3,"escrita",/reconhece (o )?nome|reconhece (a )?letra|reconhece letras|\bletras\b|linguagem escrita|\bescreve\b|escrever|escrita espontanea/,null,
+  "{N} demonstra interesse pela linguagem escrita, reconhecendo gradativamente seu nome e as letras presentes no ambiente.",
+  "{N} encontra-se em processo de reconhecimento de seu nome e das letras presentes no ambiente, sendo incentivad{a} a interessar-se pela linguagem escrita com a mediação da professora."],
+ [3,"repete",/canta (as )?musicas|repete (as )?palavras|repete o que|repete palavras/,null,
+  "{N} repete palavras e trechos de canções e histórias, ampliando seu repertório de linguagem oral.",
+  "{N} vem sendo incentivad{a} a repetir palavras e trechos de canções e histórias, ampliando gradativamente seu repertório de linguagem oral."],
  /* 4 — Espaços, tempos, quantidades, relações e transformações */
- [4,/conta ate|contagem|numeros|numerais|quantidades|conta (os|as|objetos)|conta sozinh/,"{N} participa de situações de contagem no cotidiano, relacionando quantidades e familiarizando-se com os numerais."],
- [4,/grande e pequeno|tamanhos|maior|menor|compara/,"{N} percebe semelhanças e diferenças entre objetos, comparando tamanhos e outras características nas explorações."],
- [4,/dentro e fora|em cima|embaixo|ao lado|posicoes|nocao de espaco/,"{N} vivencia noções espaciais como dentro, fora, em cima e embaixo nas brincadeiras e nos deslocamentos pelos ambientes."],
- [4,/natureza|plantas|animais|insetos|jardim|horta|folhas|pedrinhas/,"{N} demonstra curiosidade pelos elementos da natureza, observando plantas, animais e fenômenos do ambiente com interesse."],
- [4,/agua|areia|mistura|misturas|terra|lama/,"{N} explora materiais como água, areia e tintas, percebendo transformações de cor, textura e consistência nas misturas."],
- [4,/organiza|guarda (os )?brinquedos|arruma|separa|classifica|agrupa/,"{N} participa da organização dos materiais e brinquedos, agrupando e separando objetos conforme suas características."],
- [4,/rotina|antes e depois|ontem|amanha|calendario|tempo/,"{N} reconhece gradativamente os momentos da rotina, vivenciando noções de antes, durante e depois no cotidiano escolar."],
- [4,/formas geometricas|circulo|quadrado|triangulo|formas/,"{N} reconhece formas presentes no ambiente, relacionando-as aos objetos e às suas produções."],
- [4,/encaixe|encaixa|quebra-?cabeca|monta|construcao|blocos|pecas/,"{N} envolve-se em jogos de encaixe e construção, percebendo relações entre peças, tamanhos e formas."],
- [4,/explora|curiosidade pelo ambiente|investiga|observa tudo/,"{N} explora o ambiente com curiosidade, investigando objetos e materiais por meio dos sentidos e das brincadeiras."],
- [0,/brinca sozinh|prefere ficar sozinh|gosta de ficar sozinh/,"{N} também vivencia momentos de brincadeira individual, explorando materiais em seu próprio ritmo, e vem ampliando gradativamente sua participação nas brincadeiras com os colegas."],
- [0,/gosta da escola|gosta de vir|vem feliz|chega feliz|adaptou|adaptada|adaptado/,"{N} demonstra bem-estar no ambiente escolar, participando das vivências com confiança e sentimento de pertencimento ao grupo."],
- [0,/pede desculpas|reconhece o erro|percebe quando machuca/,"{N} vem percebendo as consequências de suas atitudes nas relações, buscando reparar situações de conflito com a mediação dos adultos."],
- [1,/come (bem|tudo)|alimenta-se bem|aceita (os )?alimentos|experimenta (os )?alimentos/,"Nos momentos de alimentação, {N} aceita os alimentos oferecidos e experimenta novos sabores, construindo hábitos alimentares saudáveis."],
- [1,/come pouco|nao come|recusa (a )?comida|seletiv|dificuldade para comer/,"Nos momentos de alimentação, {N} vem sendo incentivad{a} a experimentar os alimentos oferecidos, respeitando-se seu ritmo e suas preferências."],
- [1,/dorme bem|descansa bem|acorda bem/,"Nos momentos de descanso, {N} acomoda-se com tranquilidade e retoma as vivências com disposição após o repouso."],
- [1,/chuta|joga (a )?bola|pega (a )?bola|arremessa/,"{N} participa de brincadeiras com bola, explorando ações de chutar, lançar e receber, ampliando sua coordenação motora ampla."],
- [3,/fala (o )?nome|diz (o )?nome|reconhece (o )?nome dos colegas/,"{N} nomeia a si e aos colegas nas interações cotidianas, fortalecendo sua identidade e o reconhecimento do outro."],
- [3,/canta (as )?musicas|repete (as )?palavras|repete o que/,"{N} repete palavras e trechos de canções e histórias, ampliando seu repertório de linguagem oral."],
- [4,/conhece (os )?animais|nomeia (os )?animais|gosta de animais/,"{N} reconhece e nomeia animais presentes em seu cotidiano, demonstrando curiosidade por seus modos de vida e ambientes."]
+ [4,"conta",/conta ate|contagem|\bnumeros\b|numerais|quantidades|conta (os|as|objetos)|conta sozinh|\bcontar\b/,null,
+  "{N} participa de situações de contagem no cotidiano, relacionando quantidades e familiarizando-se com os numerais.",
+  "{N} encontra-se em processo de aprendizagem das situações de contagem no cotidiano, relacionando gradativamente quantidades e familiarizando-se com os numerais, com a mediação da professora."],
+ [4,"compara",/grande e pequeno|\btamanhos\b|\bmaior\b|\bmenor\b|\bcompara\b|comparando|comparar/,null,
+  "{N} percebe semelhanças e diferenças entre objetos, comparando tamanhos e outras características nas explorações.",
+  "{N} vem sendo incentivad{a} a perceber semelhanças e diferenças entre objetos, comparando tamanhos e outras características nas explorações, com a mediação dos adultos."],
+ [4,"posicoes",/dentro e fora|em cima|embaixo|ao lado|\bposicoes\b|nocao de espaco|na frente|\batras\b/,null,
+  "{N} vivencia noções espaciais como dentro, fora, em cima e embaixo nas brincadeiras e nos deslocamentos pelos ambientes.",
+  "{N} encontra-se em processo de construção de noções espaciais como dentro, fora, em cima e embaixo, vivenciando-as nas brincadeiras e nos deslocamentos com a mediação da professora."],
+ [4,"natureza",/natureza|plantas|insetos|jardim|horta|folhas|pedrinhas/,null,
+  "{N} demonstra curiosidade pelos elementos da natureza, observando plantas, insetos e fenômenos do ambiente com interesse.",
+  "{N} vem sendo incentivad{a} a observar os elementos da natureza, como plantas, insetos e fenômenos do ambiente, despertando gradativamente sua curiosidade."],
+ [4,"agua-mistura",/\bagua\b|areia|mistura|misturas|\bterra\b|\blama\b/,null,
+  "{N} explora materiais como água, areia e tintas, percebendo transformações de cor, textura e consistência nas misturas.",
+  "{N} vem sendo incentivad{a}, com acolhimento, a explorar materiais como água e areia, percebendo gradativamente transformações de cor, textura e consistência."],
+ [4,"organiza",/organiza (os |as )?(materiais|brinquedos|objetos)|guarda (os )?brinquedos|arruma|separa (por|os objetos|as pecas)|classifica|agrupa/,null,
+  "{N} participa da organização dos materiais e brinquedos, agrupando e separando objetos conforme suas características.",
+  "{N} vem sendo incentivad{a} a participar da organização dos materiais e brinquedos, agrupando e separando objetos com a mediação da professora."],
+ [4,"rotina",/\brotina\b|ontem|amanha|calendario|antes e depois|nocao de tempo/,null,
+  "{N} reconhece gradativamente os momentos da rotina, vivenciando noções de antes, durante e depois no cotidiano escolar.",
+  "{N} encontra-se em processo de reconhecimento dos momentos da rotina, vivenciando noções de antes, durante e depois no cotidiano escolar, com a mediação dos adultos."],
+ [4,"formas",/formas geometricas|circulo|quadrado|triangulo|\bformas\b/,null,
+  "{N} reconhece formas presentes no ambiente, relacionando-as aos objetos e às suas produções.",
+  "{N} encontra-se em processo de reconhecimento das formas presentes no ambiente, relacionando-as gradativamente aos objetos e às suas produções, com a mediação da professora."],
+ [4,"encaixe",/encaixe|encaixa|quebra-?cabeca|\bmonta\b|montando|construcao|blocos|\bpecas\b|\bmontar\b/,null,
+  "{N} envolve-se em jogos de encaixe e construção, percebendo relações entre peças, tamanhos e formas.",
+  "{N} vem sendo incentivad{a} a envolver-se em jogos de encaixe e construção, percebendo gradativamente relações entre peças, tamanhos e formas."],
+ [4,"explora",/\bexplora\b|explorando|explorar|investiga|observa tudo|exploracao do ambiente/,null,
+  "{N} explora o ambiente com curiosidade, investigando objetos e materiais por meio dos sentidos e das brincadeiras.",
+  "{N} vem sendo estimulad{a} a explorar o ambiente, investigando objetos e materiais por meio dos sentidos e das brincadeiras, com a mediação dos adultos."],
+ [4,"animais",/conhece (os )?animais|nomeia (os )?animais|gosta de animais|\banimais\b/,null,
+  "{N} reconhece e nomeia animais presentes em seu cotidiano, demonstrando curiosidade por seus modos de vida e ambientes.",
+  "{N} vem sendo incentivad{a} a conhecer os animais presentes em seu cotidiano, observando seus modos de vida e ambientes com a mediação da professora."]
 ];
 
 function fill(tpl, nome, genero){
@@ -392,45 +516,113 @@ function fill(tpl, nome, genero){
             .replace(/\{dela\}/g, genero === "f" ? "dela" : "dele");
 }
 
-function insertedSentences(desc, nome, genero){
-  var per = [[],[],[],[],[]];
-  var used = {};
-  var t = " " + norm(desc) + " ";
-  RULES.forEach(function(r){
-    if(per[r[0]].length >= 3) return;
-    if(r[1].test(t) && !used[r[2]]){
-      used[r[2]] = true;
-      per[r[0]].push(fill(r[2], nome, genero));
-    }
+/* A negação vale dentro do trecho da frase: o escopo recomeça depois de
+   vírgula, ponto, "mas" e "e" (ex.: "não compartilha e ajuda os colegas"
+   nega só o compartilhar). */
+function trechoAntes(t, idx){
+  var ini = 0, i;
+  var separadores = [".", "!", "?", ";", ",", "\n"];
+  separadores.forEach(function(s){
+    i = t.lastIndexOf(s, idx - 1);
+    if(i + 1 > ini) ini = i + 1;
   });
-  /* Interesses citados são reescritos em linguagem pedagógica da BNCC,
-     sem copiar a descrição informal da professora. */
-  var INTERESSES = [
-    [0,/brincar com (os )?colegas|brincar junto|estar com (os )?amigos/,"{N} demonstra interesse pelas brincadeiras com os colegas, participando das vivências coletivas com envolvimento e fortalecendo seus vínculos com o grupo."],
-    [1,/parque|escorregador|balanco|gangorra|correr|pular/,"{N} demonstra interesse pelas brincadeiras corporais e pelos brinquedos do parque, explorando movimentos, equilíbrio e diferentes velocidades."],
-    [1,/bola|futebol/,"{N} demonstra interesse pelas brincadeiras com bola, explorando ações de chutar, lançar e receber nas vivências corporais."],
-    [1,/agua|banho|piscina/,"{N} demonstra interesse pelas vivências com água, explorando suas características e sensações por meio do corpo e dos sentidos."],
-    [2,/desenh|pint|colorir|rabisc/,"{N} demonstra interesse pelas produções gráficas, expressando suas ideias e vivências por meio do desenho e da pintura."],
-    [2,/music|cant|danc|instrumento/,"{N} demonstra interesse pelas vivências musicais, participando de canções, brincadeiras cantadas e explorações sonoras com envolvimento."],
-    [2,/massinha|argila|modelar/,"{N} demonstra interesse pela modelagem, explorando formas, texturas e volumes com massa de modelar e argila."],
-    [3,/historia|livro|leitura|ouvir historias/,"{N} demonstra interesse pelas histórias, escutando as narrativas com atenção e manuseando livros e outros materiais impressos."],
-    [3,/faz de conta|casinha|fantasia|imaginar/,"{N} demonstra interesse pelas brincadeiras de faz de conta, criando enredos e assumindo papéis nas situações imaginadas."],
-    [4,/natureza|plantas|animais|jardim|horta/,"{N} demonstra interesse pelos elementos da natureza, observando plantas, animais e fenômenos do ambiente com curiosidade."],
-    [4,/encaixe|quebra-?cabeca|blocos|montar|construir/,"{N} demonstra interesse pelos jogos de encaixe e construção, percebendo relações entre peças, tamanhos e formas."],
-    [4,/numeros|contar|quantidades/,"{N} demonstra interesse pelas situações de contagem do cotidiano, relacionando quantidades e familiarizando-se com os numerais."]
-  ];
-  var sentences = desc.split(/[.!?;\n]+/);
-  sentences.forEach(function(s){
-    var ns = norm(s);
-    if(!/(gosta|adora|ama|interesse|se interessa|prefere)/.test(ns)) return;
-    INTERESSES.forEach(function(it){
-      if(per[it[0]].length >= 3) return;
-      if(it[1].test(ns)){
-        var frase = fill(it[2], nome, genero);
-        if(!used[frase]){ used[frase]=true; per[it[0]].push(frase); }
+  [" mas ", " porem ", " contudo ", " e "].forEach(function(s){
+    i = t.lastIndexOf(s, idx - 1);
+    if(i >= 0 && i + s.length > ini) ini = i + s.length;
+  });
+  return t.slice(ini, idx);
+}
+function negadoAntes(t, idx, encontrado){
+  var palavras = trechoAntes(t, idx).trim().split(/\s+/).filter(Boolean).slice(-8);
+  var trecho = " " + palavras.join(" ") + " ";
+  /* "não tem dificuldade para compartilhar" é afirmação, não negação;
+     já "não tem dificuldade na adaptação" nega o padrão que começa
+     com "dificuldade", então a exceção não vale nesse caso */
+  if(!/^dificuldade/.test(encontrado || "") &&
+     /\b(nao|nunca) (tem|apresenta|demonstra) dificuldade\b|\bsem dificuldade\b/.test(trecho)) return false;
+  if(/^dificuldade/.test(encontrado || "") && palavras[palavras.length - 1] === "sem") return true;
+  if(/\b(nao|nunca|jamais|nem|raramente|evita|evitou|recusa|recusou|dificuldade|dificuldades)\b/.test(trecho)) return true;
+  if(/\bprecisa de (ajuda|auxilio|apoio)\b/.test(trecho)) return true;
+  if(/\bmedo de\b/.test(trecho)) return true;
+  if(/\bsem (conseguir|querer|interesse)\b/.test(trecho)) return true;
+  if(/\bcusta a\b/.test(trecho)) return true;
+  if(palavras.length && palavras[palavras.length - 1] === "mal") return true;
+  for(var i = 0; i < palavras.length; i++){
+    if(/^(pouco|pouca|poucos|poucas)$/.test(palavras[i]) &&
+       palavras[i - 1] !== "um" && palavras[i - 1] !== "uma") return true;
+  }
+  return false;
+}
+function negadoDepois(t, fim){
+  var resto = t.slice(fim, fim + 48).split(/[.!?;,\n]|\s+mas\s+|\s+e\s+/)[0];
+  var palavras = resto.trim().split(/\s+/).filter(Boolean).slice(0, 4);
+  var trecho = " " + palavras.join(" ") + " ";
+  if(/\b(pouco|pouca|poucos|poucas|raramente|mal)\b/.test(trecho)) return true;
+  if(/\bcom (ajuda|auxilio|apoio)\b/.test(trecho)) return true;
+  if(/\bquase nunca\b/.test(trecho)) return true;
+  return false;
+}
+
+function insertedSentences(desc, nome, genero){
+  var t = " " + norm(desc) + " ";
+  var escolhidos = {}; /* tema -> {campo, pos, frase} — a última menção vence */
+  TOPICS.forEach(function(topic){
+    [[topic[2], topic[4], topic[5]], [topic[3], topic[5], topic[4]]].forEach(function(par){
+      if(!par[0]) return;
+      var re = new RegExp(par[0].source, "g"), m;
+      while((m = re.exec(t)) !== null){
+        if(!m[0]){ re.lastIndex++; continue; }
+        if(topic[1] === "agitacao" && /\bsono\s*$/.test(trechoAntes(t, m.index))) continue;
+        var negado = negadoAntes(t, m.index, m[0]) || negadoDepois(t, m.index + m[0].length);
+        var frase = negado ? par[2] : par[1];
+        var atual = escolhidos[topic[1]];
+        /* em empate de posição, a frase em processo (mais específica) vence */
+        if(!atual || m.index > atual.pos ||
+           (m.index === atual.pos && frase === topic[5] && atual.frase !== topic[5])){
+          escolhidos[topic[1]] = {campo: topic[0], pos: m.index, frase: frase};
+        }
       }
     });
   });
+  /* Interesses citados são reescritos em linguagem pedagógica da BNCC,
+     sem copiar a descrição informal da professora. Interesse negado
+     ("não gosta de...") nunca vira interesse afirmado: quem registra é
+     a frase em processo do tema correspondente. */
+  var INTERESSES = [
+    [0,"brinca-sozinha",/brincar com (os )?colegas|brincar junto|estar com (os )?amigos/,"{N} demonstra interesse pelas brincadeiras com os colegas, participando das vivências coletivas com envolvimento e fortalecendo seus vínculos com o grupo."],
+    [1,"parque",/parque|escorregador|balanco|gangorra/,"{N} demonstra interesse pelas brincadeiras corporais e pelos brinquedos do parque, explorando movimentos, equilíbrio e diferentes velocidades."],
+    [1,"bola",/bola|futebol/,"{N} demonstra interesse pelas brincadeiras com bola, explorando ações de chutar, lançar e receber nas vivências corporais."],
+    [1,"agua-mistura",/agua|banho|piscina/,"{N} demonstra interesse pelas vivências com água, explorando suas características e sensações por meio do corpo e dos sentidos."],
+    [2,"desenha",/desenh|colorir|rabisc/,"{N} demonstra interesse pelas produções gráficas, expressando suas ideias e vivências por meio do desenho e da pintura."],
+    [2,"musica",/music|cant/,"{N} demonstra interesse pelas vivências musicais, participando de canções, brincadeiras cantadas e explorações sonoras com envolvimento."],
+    [2,"massinha",/massinha|argila|modelar/,"{N} demonstra interesse pela modelagem, explorando formas, texturas e volumes com massa de modelar e argila."],
+    [3,"historia",/historia|livro|leitura|ouvir historias/,"{N} demonstra interesse pelas histórias, escutando as narrativas com atenção e manuseando livros e outros materiais impressos."],
+    [3,"fazdeconta",/faz de conta|casinha|fantasia|imaginar/,"{N} demonstra interesse pelas brincadeiras de faz de conta, criando enredos e assumindo papéis nas situações imaginadas."],
+    [4,"natureza",/natureza|plantas|jardim|horta/,"{N} demonstra interesse pelos elementos da natureza, observando plantas, animais e fenômenos do ambiente com curiosidade."],
+    [4,"encaixe",/encaixe|quebra-?cabeca|blocos|montar|construir/,"{N} demonstra interesse pelos jogos de encaixe e construção, percebendo relações entre peças, tamanhos e formas."],
+    [4,"conta",/numeros|contar|quantidades/,"{N} demonstra interesse pelas situações de contagem do cotidiano, relacionando quantidades e familiarizando-se com os numerais."]
+  ];
+  t.split(/[.!?;,\n]+|\s+mas\s+/).forEach(function(trecho){
+    var gosto = trecho.match(/\b(gosta|gostou|adora|adorou|ama|amou|prefere|preferiu|interesse|interessa)\b/);
+    if(!gosto) return;
+    if(negadoAntes(trecho, gosto.index)) return;
+    INTERESSES.forEach(function(it){
+      if(escolhidos[it[1]]) return;
+      var m = trecho.match(it[2]);
+      if(m) escolhidos[it[1]] = {campo: it[0], pos: t.indexOf(trecho) + m.index, frase: it[3]};
+    });
+  });
+  var per = [[], [], [], [], []], usadas = {};
+  Object.keys(escolhidos)
+    .map(function(k){ return escolhidos[k]; })
+    .sort(function(a, b){ return a.pos - b.pos; })
+    .forEach(function(escolha){
+      if(per[escolha.campo].length >= 3) return;
+      var frase = fill(escolha.frase, nome, genero);
+      if(usadas[frase]) return;
+      usadas[frase] = true;
+      per[escolha.campo].push(frase);
+    });
   return per;
 }
 
@@ -493,6 +685,20 @@ function gerar(){
   var m = MODELS[state.model];
   var desc = $("desc").value.trim();
   var per = insertedSentences(desc, primeiro, state.genero);
+  /* Se a professora descreveu que a criança ainda não compartilha, o
+     trecho do modelo que afirma a partilha é reconciliado para "em
+     processo", para o parecer não contradizer a descrição. Todo o
+     restante do corpo do modelo permanece sem modificação. */
+  var partilhaEmProcesso = per[0].some(function(f){
+    return f.indexOf("processo de aprendizagem quanto à partilha") >= 0;
+  });
+  function reconciliarPartilha(texto){
+    if(!partilhaEmProcesso) return texto;
+    return texto
+      .replace(/compartilha objetos, enredos e cenários/g,
+               "encontra-se em processo de aprendizagem da partilha de objetos, enredos e cenários")
+      .replace(/compartilha brinquedos/g, "vem aprendendo a partilhar brinquedos");
+  }
   var prof = nomeProprio($("prof").value.trim());
   var turmaLetra = $("turmaLetra").value.trim().toUpperCase();
   var dia = $("dia").value.trim();
@@ -539,7 +745,7 @@ function gerar(){
     h += '<h3 data-role="h">• ' + esc(sec.title) + ':</h3>';
     if(sec.subtitle) h += '<p data-role="p">' + esc(sec.subtitle) + '</p>';
     (sec.paras || []).forEach(function(p){
-      h += '<p data-role="p">' + esc(ajustarTexto(p, primeiro)) + '</p>';
+      h += '<p data-role="p">' + esc(ajustarTexto(reconciliarPartilha(p), primeiro)) + '</p>';
     });
     if(sec.aspects && sec.aspects.length){
       h += '<table class="doc aspectos" data-role="aspect-table"><thead><tr>' +
@@ -745,7 +951,7 @@ function gerarPdf(){
 }
 function montarPdf(imgs, escala){
     var doc = new window.jspdf.jsPDF({unit:"mm", format:"a4"});
-    var W = 210, H = 297, ML = 18, MR = 18, MT = 30, MB = 16;
+    var W = 210, H = 297, ML = 19, MR = 19, MT = 30, MB = 17;
     var largura = W - ML - MR, y = MT;
     function fundo(){
       if(imgs[0]) doc.addImage(imgs[0], "JPEG", 0, 0, W, H);
@@ -758,9 +964,10 @@ function montarPdf(imgs, escala){
       opts = opts || {};
       doc.setFont("times", opts.bold ? "bold" : "normal");
       doc.setFontSize((opts.size || 11) * escala);
-      doc.setTextColor(20,20,20);
+      if(opts.color) doc.setTextColor(opts.color[0], opts.color[1], opts.color[2]);
+      else doc.setTextColor(20,20,20);
       var linhas = doc.splitTextToSize(texto, largura);
-      var lh = (opts.size || 11) * escala * 0.5;
+      var lh = (opts.size || 11) * escala * 0.53;
       linhas.forEach(function(linha, i){
         if(y + lh > H - MB) novaPagina();
         var x = ML;
@@ -771,12 +978,12 @@ function montarPdf(imgs, escala){
                                maxWidth: opts.justify ? largura : undefined});
         y += lh;
       });
-      y += (opts.after != null ? opts.after : 2.4) * escala;
+      y += (opts.after != null ? opts.after : 3) * escala;
     }
     function desenharTabela(b){
       var cols = b.aspectos ? [0.49,0.17,0.17,0.17] : [0.42,0.26,0.32];
-      var size = (b.aspectos ? 9.6 : 10.2) * escala;
-      var lh = size * 0.5, pad = 1.8;
+      var size = (b.aspectos ? 9.8 : 10.4) * escala;
+      var lh = size * 0.54, pad = 2;
       function alturaLinha(cells){
         var max = 1, ci = 0;
         cells.forEach(function(c){
@@ -822,18 +1029,23 @@ function montarPdf(imgs, escala){
         }
         desenharLinha(cells, altura);
       });
-      y += 3.5 * escala;
+      y += 4 * escala;
     }
     blocos().forEach(function(b){
-      if(b.type === "cabecalho"){
+      if(b.type === "cabecalho" && !imgs[0]){
         escrever("Prefeitura de Mandaguaçu-Paraná", {bold:true, size:12, align:"center", after:0.6});
         escrever("Secretaria de Educação", {size:11, align:"center", after:0.6});
         escrever("Relatório Individual", {bold:true, size:14, align:"center", after:3});
       }
       else if(b.type === "table"){ desenharTabela(b); }
       else if(b.type === "h"){
-        if(y > H - MB - 22) novaPagina();
-        y += 2.5; escrever(b.text, {bold:true, size:11.5, after:2});
+        if(y > H - MB - 24) novaPagina();
+        y += 3;
+        var yTitulo = y;
+        escrever(b.text, {bold:true, size:11.8, after:0.8, color:[57,73,171]});
+        doc.setDrawColor(197,202,233); doc.setLineWidth(0.35);
+        doc.line(ML, yTitulo + 2, W - MR, yTitulo + 2);
+        y += 1.6;
       }
       else if(b.type === "date"){ y += 4; escrever(b.text, {size:11, align:"right", after:6}); }
       else if(b.type === "sign"){
@@ -841,18 +1053,18 @@ function montarPdf(imgs, escala){
         y += 3;
         escrever("ASSINATURA DOS RESPONSÁVEIS:", {bold:true, size:11, after:2});
         ["PROFESSOR(A)","DIRETORA ESCOLAR","SUPERVISORA PEDAGÓGICA","RESPONSÁVEL PELO ESTUDANTE"].forEach(function(rotulo){
-          if(y + 20 > H - MB) novaPagina();
-          y += 13;
+          if(y + 17 > H - MB) novaPagina();
+          y += 10.5;
           doc.setDrawColor(60,60,60); doc.setLineWidth(0.3);
           doc.line(ML, y, ML + 82, y);
           doc.setFont("times","normal"); doc.setFontSize(9.5);
           doc.setTextColor(20,20,20);
           doc.text(rotulo, ML, y + 4.5);
-          y += 6;
+          y += 5.5;
         });
         y += 2;
       }
-      else if(b.text){ escrever(b.text, {size:10.6, justify:true}); }
+      else if(b.text){ escrever(b.text, {size:10.8, justify:true}); }
     });
     return doc;
 }
