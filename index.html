@@ -63,9 +63,18 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:52px;p
 .chip-campo .marca{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--linha);display:grid;place-items:center;color:transparent;font-weight:900;font-size:.95rem}
 .chip-campo[aria-pressed="true"]{background:#efe9fd;background:color-mix(in srgb,var(--roxo) 12%,var(--campo));border-color:var(--roxo)}
 .chip-campo[aria-pressed="true"] .marca{background:var(--roxo);border-color:var(--roxo);color:#fff}
-.bloco-cor{margin-top:16px}
+.bloco-cor{margin-top:16px;display:grid;gap:14px 24px}
 .bloco-cor.resultado-cor{margin:0 0 12px}
+@media(min-width:760px){
+  .bloco-cor{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .bloco-cor .cor-atual{grid-column:1/-1;margin-top:0}
+}
 .rotulo-cor{font-weight:700;font-size:.95rem}
+.estilos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip-estilo{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:7px 12px 7px 9px;border-radius:12px;background:var(--campo);color:var(--ink);border:1.5px solid var(--linha);font-size:.94rem;font-weight:600}
+.chip-estilo .previa{color:var(--cor-borda);display:inline-flex;flex:0 0 auto}
+.chip-estilo .previa svg{display:block}
+.chip-estilo.selecionada{border-color:var(--cor-borda);outline:2px solid var(--cor-borda);outline-offset:1px;background:#efe9fd;background:color-mix(in srgb,var(--cor-borda) 10%,var(--campo))}
 .cores{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:8px}
 .swatch{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--sw);border:2px solid rgba(0,0,0,.18);position:relative}
 .swatch.selecionada{outline:3px solid var(--ink);outline-offset:2px}
@@ -89,6 +98,10 @@ input.cor-personalizada{width:48px;height:44px;min-height:44px;padding:3px;borde
 #visor-impressao{position:absolute;width:1px;height:1px;border:0;visibility:hidden}
 .dica-editar{font-size:.9rem;color:var(--muted);margin:0 0 10px}
 .folha{background:#fff;color:#1a1a1a;border:3px solid var(--cor-borda);border-radius:6px;padding:22px 20px;font-size:.98rem;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px var(--cor-borda),0 4px 18px rgba(36,27,58,.10)}
+.folha-wrap{position:relative}
+.moldura-borda{position:absolute;inset:0;pointer-events:none;color:var(--cor-borda)}
+.moldura-borda svg{display:block;width:100%;height:100%}
+.folha.decorada{padding:32px 30px;box-shadow:0 4px 18px rgba(36,27,58,.10)}
 .cabecalho{display:flex;align-items:center;gap:12px}
 .cabecalho img{width:74px;height:auto;flex:0 0 auto}
 .cabecalho .logo-cmei{width:88px;border-radius:4px}
@@ -126,6 +139,7 @@ table.id td.rot{font-weight:700;background:#f4f1fa;background:color-mix(in srgb,
   .cabecalho .dep{font-size:.76rem}
   .cabecalho .cmei{font-size:.8rem}
   .folha{padding:16px 12px}
+  .folha.decorada{padding:30px 26px}
 }
 @media print{
   body{background:#fff;padding-bottom:0}
@@ -133,6 +147,8 @@ table.id td.rot{font-weight:700;background:#f4f1fa;background:color-mix(in srgb,
   .topo,.card,.acoes,.dica-editar,.nao-imprimir{display:none!important}
   #resultado{display:block!important}
   .folha{border:3px solid var(--cor-borda);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3.5px var(--cor-borda);border-radius:0;padding:14px 16px;font-size:9.5pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .folha.decorada{box-shadow:none;padding:26px 24px}
+  .moldura-borda{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .folha h3{margin:9px 0 3px}
   .folha li{margin:2px 0}
   .assinatura{margin-top:16px}
@@ -230,7 +246,7 @@ table.id td.rot{font-weight:700;background:#f4f1fa;background:color-mix(in srgb,
         <button type="button" class="chip-exemplo" data-texto="Sem tela e sem tecnologia.">+ Sem tela</button>
       </div>
       <p class="dica-obs vazio" id="dica-obs" aria-live="polite">Em branco: o plano é montado automaticamente, como já acontece.</p>
-      <div class="bloco-cor "><span class="rotulo-cor" id="rotulo-cor-form">Cor da borda do plano</span><div class="cores" role="group" aria-labelledby="rotulo-cor-form"><button type="button" class="swatch selecionada" data-cor="#6d28d9" data-nome="Roxo" style="--sw:#6d28d9" aria-label="Borda roxo" aria-pressed="true" title="Roxo"></button><button type="button" class="swatch" data-cor="#0f766e" data-nome="Verde" style="--sw:#0f766e" aria-label="Borda verde" aria-pressed="false" title="Verde"></button><button type="button" class="swatch" data-cor="#1d4ed8" data-nome="Azul" style="--sw:#1d4ed8" aria-label="Borda azul" aria-pressed="false" title="Azul"></button><button type="button" class="swatch" data-cor="#db2777" data-nome="Rosa" style="--sw:#db2777" aria-label="Borda rosa" aria-pressed="false" title="Rosa"></button><button type="button" class="swatch" data-cor="#ea580c" data-nome="Laranja" style="--sw:#ea580c" aria-label="Borda laranja" aria-pressed="false" title="Laranja"></button><button type="button" class="swatch" data-cor="#b91c1c" data-nome="Vermelho" style="--sw:#b91c1c" aria-label="Borda vermelho" aria-pressed="false" title="Vermelho"></button><button type="button" class="swatch" data-cor="#0891b2" data-nome="Turquesa" style="--sw:#0891b2" aria-label="Borda turquesa" aria-pressed="false" title="Turquesa"></button><button type="button" class="swatch" data-cor="#b45309" data-nome="Dourado" style="--sw:#b45309" aria-label="Borda dourado" aria-pressed="false" title="Dourado"></button><button type="button" class="swatch" data-cor="#374151" data-nome="Grafite" style="--sw:#374151" aria-label="Borda grafite" aria-pressed="false" title="Grafite"></button><label class="cor-custom-wrap"><input type="color" class="cor-personalizada" value="#6d28d9" aria-label="Escolher outra cor para a borda"><span>Outra cor</span></label></div><p class="cor-atual">Borda: <strong class="cor-nome">Roxo</strong> — a cor aparece no plano na tela e na borda da folha A4 do PDF.</p></div>
+      <div class="bloco-cor"><div class="grupo-cor"><span class="rotulo-cor" id="rotulo-cor-form">Cor da borda do plano</span><div class="cores" role="group" aria-labelledby="rotulo-cor-form"><button type="button" class="swatch selecionada" data-cor="#6d28d9" data-nome="Roxo" style="--sw:#6d28d9" aria-label="Borda roxo" aria-pressed="true" title="Roxo"></button><button type="button" class="swatch" data-cor="#0f766e" data-nome="Verde" style="--sw:#0f766e" aria-label="Borda verde" aria-pressed="false" title="Verde"></button><button type="button" class="swatch" data-cor="#1d4ed8" data-nome="Azul" style="--sw:#1d4ed8" aria-label="Borda azul" aria-pressed="false" title="Azul"></button><button type="button" class="swatch" data-cor="#db2777" data-nome="Rosa" style="--sw:#db2777" aria-label="Borda rosa" aria-pressed="false" title="Rosa"></button><button type="button" class="swatch" data-cor="#ea580c" data-nome="Laranja" style="--sw:#ea580c" aria-label="Borda laranja" aria-pressed="false" title="Laranja"></button><button type="button" class="swatch" data-cor="#b91c1c" data-nome="Vermelho" style="--sw:#b91c1c" aria-label="Borda vermelho" aria-pressed="false" title="Vermelho"></button><button type="button" class="swatch" data-cor="#0891b2" data-nome="Turquesa" style="--sw:#0891b2" aria-label="Borda turquesa" aria-pressed="false" title="Turquesa"></button><button type="button" class="swatch" data-cor="#b45309" data-nome="Dourado" style="--sw:#b45309" aria-label="Borda dourado" aria-pressed="false" title="Dourado"></button><button type="button" class="swatch" data-cor="#374151" data-nome="Grafite" style="--sw:#374151" aria-label="Borda grafite" aria-pressed="false" title="Grafite"></button><label class="cor-custom-wrap"><input type="color" class="cor-personalizada" value="#6d28d9" aria-label="Escolher outra cor para a borda"><span>Outra cor</span></label></div></div><div class="grupo-estilo"><span class="rotulo-cor" id="rotulo-estilo-form">Estilo da borda</span><div class="estilos" role="group" aria-labelledby="rotulo-estilo-form"></div></div><p class="cor-atual">Borda: <strong class="cor-nome">Roxo</strong>, estilo <strong class="estilo-nome">Lisa</strong> — a cor e o desenho aparecem no plano na tela e na borda da folha A4 do PDF.</p></div>
       <div id="resumo-erros" role="alert"></div>
       <button type="submit" class="btn-gerar">Montar plano conforme a BNCC</button>
       <p class="aviso">Nesta versão os planos não ficam salvos: compartilhe, baixe ou imprima o PDF antes de fechar a página.</p>
@@ -240,7 +256,7 @@ table.id td.rot{font-weight:700;background:#f4f1fa;background:color-mix(in srgb,
   <section id="resultado" aria-labelledby="tit-resultado">
     <h2 id="tit-resultado" class="nao-imprimir" style="margin:4px 0 8px">Seu plano de aula</h2>
     <p class="dica-editar">Toque em qualquer texto do plano para editar.</p>
-    <div class="bloco-cor resultado-cor nao-imprimir"><span class="rotulo-cor" id="rotulo-cor-resultado">Cor da borda:</span><div class="cores" role="group" aria-labelledby="rotulo-cor-resultado"><button type="button" class="swatch selecionada" data-cor="#6d28d9" data-nome="Roxo" style="--sw:#6d28d9" aria-label="Borda roxo" aria-pressed="true" title="Roxo"></button><button type="button" class="swatch" data-cor="#0f766e" data-nome="Verde" style="--sw:#0f766e" aria-label="Borda verde" aria-pressed="false" title="Verde"></button><button type="button" class="swatch" data-cor="#1d4ed8" data-nome="Azul" style="--sw:#1d4ed8" aria-label="Borda azul" aria-pressed="false" title="Azul"></button><button type="button" class="swatch" data-cor="#db2777" data-nome="Rosa" style="--sw:#db2777" aria-label="Borda rosa" aria-pressed="false" title="Rosa"></button><button type="button" class="swatch" data-cor="#ea580c" data-nome="Laranja" style="--sw:#ea580c" aria-label="Borda laranja" aria-pressed="false" title="Laranja"></button><button type="button" class="swatch" data-cor="#b91c1c" data-nome="Vermelho" style="--sw:#b91c1c" aria-label="Borda vermelho" aria-pressed="false" title="Vermelho"></button><button type="button" class="swatch" data-cor="#0891b2" data-nome="Turquesa" style="--sw:#0891b2" aria-label="Borda turquesa" aria-pressed="false" title="Turquesa"></button><button type="button" class="swatch" data-cor="#b45309" data-nome="Dourado" style="--sw:#b45309" aria-label="Borda dourado" aria-pressed="false" title="Dourado"></button><button type="button" class="swatch" data-cor="#374151" data-nome="Grafite" style="--sw:#374151" aria-label="Borda grafite" aria-pressed="false" title="Grafite"></button><label class="cor-custom-wrap"><input type="color" class="cor-personalizada" value="#6d28d9" aria-label="Escolher outra cor para a borda"><span>Outra cor</span></label></div><p class="cor-atual">Borda: <strong class="cor-nome">Roxo</strong> — troque quando quiser; a folha abaixo e o PDF acompanham.</p></div>
+    <div class="bloco-cor resultado-cor nao-imprimir"><div class="grupo-cor"><span class="rotulo-cor" id="rotulo-cor-resultado">Cor da borda:</span><div class="cores" role="group" aria-labelledby="rotulo-cor-resultado"><button type="button" class="swatch selecionada" data-cor="#6d28d9" data-nome="Roxo" style="--sw:#6d28d9" aria-label="Borda roxo" aria-pressed="true" title="Roxo"></button><button type="button" class="swatch" data-cor="#0f766e" data-nome="Verde" style="--sw:#0f766e" aria-label="Borda verde" aria-pressed="false" title="Verde"></button><button type="button" class="swatch" data-cor="#1d4ed8" data-nome="Azul" style="--sw:#1d4ed8" aria-label="Borda azul" aria-pressed="false" title="Azul"></button><button type="button" class="swatch" data-cor="#db2777" data-nome="Rosa" style="--sw:#db2777" aria-label="Borda rosa" aria-pressed="false" title="Rosa"></button><button type="button" class="swatch" data-cor="#ea580c" data-nome="Laranja" style="--sw:#ea580c" aria-label="Borda laranja" aria-pressed="false" title="Laranja"></button><button type="button" class="swatch" data-cor="#b91c1c" data-nome="Vermelho" style="--sw:#b91c1c" aria-label="Borda vermelho" aria-pressed="false" title="Vermelho"></button><button type="button" class="swatch" data-cor="#0891b2" data-nome="Turquesa" style="--sw:#0891b2" aria-label="Borda turquesa" aria-pressed="false" title="Turquesa"></button><button type="button" class="swatch" data-cor="#b45309" data-nome="Dourado" style="--sw:#b45309" aria-label="Borda dourado" aria-pressed="false" title="Dourado"></button><button type="button" class="swatch" data-cor="#374151" data-nome="Grafite" style="--sw:#374151" aria-label="Borda grafite" aria-pressed="false" title="Grafite"></button><label class="cor-custom-wrap"><input type="color" class="cor-personalizada" value="#6d28d9" aria-label="Escolher outra cor para a borda"><span>Outra cor</span></label></div></div><div class="grupo-estilo"><span class="rotulo-cor" id="rotulo-estilo-resultado">Estilo da borda:</span><div class="estilos" role="group" aria-labelledby="rotulo-estilo-resultado"></div></div><p class="cor-atual">Borda: <strong class="cor-nome">Roxo</strong>, estilo <strong class="estilo-nome">Lisa</strong> — troque quando quiser; a folha abaixo e o PDF acompanham.</p></div>
     <div class="acoes nao-imprimir">
       <button type="button" class="btn-compartilhar" id="btn-compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line></svg><span>Compartilhar PDF</span></button>
       <a class="btn-pdf btn-link" id="btn-pdf" href="#" rel="noopener">Baixar PDF</a>
@@ -249,7 +265,7 @@ table.id td.rot{font-weight:700;background:#f4f1fa;background:color-mix(in srgb,
       <button type="button" class="btn-sec" id="btn-outra">Montar outra versão</button>
       <button type="button" class="btn-sec" id="btn-brincadeiras">Outras brincadeiras da tarde</button>
     </div>
-    <article class="folha" id="folha"></article>
+    <div class="folha-wrap"><article class="folha" id="folha"></article><div class="moldura-borda" id="moldura-borda" aria-hidden="true"></div></div>
     <iframe id="visor-impressao" class="nao-imprimir" title="Impressão do plano" aria-hidden="true" tabindex="-1"></iframe>
   </section>
 </main>
@@ -1032,6 +1048,135 @@ function aplicarCorBorda(hex,nome){
     inp.addEventListener("input",function(){aplicarCorBorda(inp.value,"Personalizada");});
   })(customs[i]);
 })();
+/* ===== Estilo da borda: lisa ou com desenhos ao redor do plano =====
+   Os motivos são desenhados na cor escolhida, repetidos ao longo da
+   moldura, na tela (SVG sobre a folha) e no PDF (vetorial). */
+var ESTILO_BORDA="lisa";
+var ESTILOS_BORDA=[
+  {id:"lisa",nome:"Lisa"},
+  {id:"animais",nome:"Animais"},
+  {id:"coracoes",nome:"Corações"},
+  {id:"borboletas",nome:"Borboletas"},
+  {id:"flores",nome:"Flores"}
+];
+/* Desenho de um motivo, centrado em (0,0), com cerca de 18px de largura.
+   A cor vem de currentColor (a cor da borda); detalhes em branco. */
+function motivoSvg(estilo,indice){
+  var i,html="";
+  if(estilo==="coracoes"){
+    return '<path d="M0 6.5 C-9.5 -1.5 -7.5 -9 -3.6 -9 C-1.2 -9 0 -7.2 0 -5.4 C0 -7.2 1.2 -9 3.6 -9 C7.5 -9 9.5 -1.5 0 6.5 Z" fill="currentColor"/>';
+  }
+  if(estilo==="flores"){
+    for(i=0;i<5;i++)html+='<ellipse cx="0" cy="-5.2" rx="3.4" ry="5" fill="currentColor" transform="rotate('+(i*72)+')"/>';
+    return html+'<circle r="2.7" fill="#fff" stroke="currentColor" stroke-width="1.2"/><circle r="1.1" fill="currentColor"/>';
+  }
+  if(estilo==="borboletas"){
+    return '<g transform="scale(0.84)">'+
+      '<ellipse cx="-5" cy="-3.4" rx="5" ry="3.4" fill="currentColor" transform="rotate(32 -5 -3.4)"/>'+
+      '<ellipse cx="5" cy="-3.4" rx="5" ry="3.4" fill="currentColor" transform="rotate(-32 5 -3.4)"/>'+
+      '<ellipse cx="-4.4" cy="3.6" rx="4.2" ry="3" fill="currentColor" opacity="0.72" transform="rotate(-28 -4.4 3.6)"/>'+
+      '<ellipse cx="4.4" cy="3.6" rx="4.2" ry="3" fill="currentColor" opacity="0.72" transform="rotate(28 4.4 3.6)"/>'+
+      '<path d="M0 -7.6 Q-3.2 -11 -5.4 -11 M0 -7.6 Q3.2 -11 5.4 -11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'+
+      '<ellipse cx="0" cy="0.4" rx="1.6" ry="6" fill="currentColor"/><circle cx="0" cy="-6.4" r="1.9" fill="currentColor"/></g>';
+  }
+  if(estilo==="animais"&&indice%2===1){ /* gatinho */
+    return '<polygon points="-6.6,-2.6 -6.2,-9 -1.4,-5.8" fill="currentColor"/>'+
+      '<polygon points="6.6,-2.6 6.2,-9 1.4,-5.8" fill="currentColor"/>'+
+      '<circle cx="0" cy="0.6" r="6.9" fill="currentColor"/>'+
+      '<circle cx="-2.6" cy="-0.6" r="1.15" fill="#fff"/><circle cx="2.6" cy="-0.6" r="1.15" fill="#fff"/>'+
+      '<ellipse cx="0" cy="3.4" rx="3" ry="2" fill="#fff" opacity="0.92"/>'+
+      '<polygon points="-1,2.2 1,2.2 0,3.5" fill="currentColor"/>';
+  }
+  if(estilo==="animais"){ /* pegadinha */
+    return '<ellipse cx="0" cy="3.6" rx="5" ry="4.1" fill="currentColor"/>'+
+      '<ellipse cx="-6.1" cy="-2.2" rx="2" ry="2.9" fill="currentColor" transform="rotate(-18 -6.1 -2.2)"/>'+
+      '<ellipse cx="-2.1" cy="-4.7" rx="2.1" ry="3" fill="currentColor" transform="rotate(-6 -2.1 -4.7)"/>'+
+      '<ellipse cx="2.1" cy="-4.7" rx="2.1" ry="3" fill="currentColor" transform="rotate(6 2.1 -4.7)"/>'+
+      '<ellipse cx="6.1" cy="-2.2" rx="2" ry="2.9" fill="currentColor" transform="rotate(18 6.1 -2.2)"/>';
+  }
+  return "";
+}
+function previaEstiloSvg(estilo){
+  if(estilo==="lisa"){
+    return '<svg width="38" height="20" viewBox="-19 -10 38 20" aria-hidden="true">'+
+      '<path d="M-16 -3.4 H16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'+
+      '<path d="M-16 3.4 H16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+  }
+  var xs=[-13,0,13],html="";
+  for(var i=0;i<xs.length;i++){
+    html+='<g transform="translate('+xs[i]+' 0) scale(0.62)">'+motivoSvg(estilo,i)+'</g>';
+  }
+  return '<svg width="38" height="20" viewBox="-19 -10 38 20" aria-hidden="true">'+html+'</svg>';
+}
+/* Posições dos motivos ao redor de um retângulo (largura x altura),
+   a "inset" da beira, com o espaçamento pedido. Percorre o contorno
+   uma única vez, incluindo os cantos, para a alternância não quebrar. */
+function posicoesMoldura(largura,altura,inset,espacamento){
+  var x0=inset,y0=inset,x1=largura-inset,y1=altura-inset;
+  var nx=Math.max(2,Math.round((x1-x0)/espacamento));
+  var ny=Math.max(2,Math.round((y1-y0)/espacamento));
+  var pos=[],i;
+  for(i=0;i<nx;i++)pos.push([x0+(x1-x0)*i/nx,y1]);       /* embaixo, esquerda p/ direita */
+  for(i=0;i<ny;i++)pos.push([x1,y1-(y1-y0)*i/ny]);       /* direita, baixo p/ cima */
+  for(i=0;i<nx;i++)pos.push([x1-(x1-x0)*i/nx,y0]);       /* em cima, direita p/ esquerda */
+  for(i=0;i<ny;i++)pos.push([x0,y0+(y1-y0)*i/ny]);       /* esquerda, cima p/ baixo */
+  return pos;
+}
+var MOLDURA_TELA_CHAVE="";
+function desenharMolduraTela(){
+  var folha=document.getElementById("folha"),moldura=document.getElementById("moldura-borda");
+  if(!folha||!moldura)return;
+  folha.classList.toggle("decorada",ESTILO_BORDA!=="lisa");
+  var w=folha.offsetWidth,h=folha.offsetHeight;
+  var chave=ESTILO_BORDA+"|"+w+"x"+h;
+  if(chave===MOLDURA_TELA_CHAVE)return;
+  MOLDURA_TELA_CHAVE=chave;
+  if(ESTILO_BORDA==="lisa"||!w||!h){moldura.innerHTML="";return;}
+  var pos=posicoesMoldura(w,h,11,36),html="";
+  for(var i=0;i<pos.length;i++){
+    var giro=(ESTILO_BORDA==="animais"&&i%2===1)?0:(i%2?-7:7);
+    html+='<g transform="translate('+pos[i][0].toFixed(1)+' '+pos[i][1].toFixed(1)+') rotate('+giro+')">'+
+      motivoSvg(ESTILO_BORDA,i)+'</g>';
+  }
+  moldura.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+html+'</svg>';
+}
+function aplicarEstiloBorda(estilo){
+  ESTILO_BORDA=estilo;
+  var nome="Lisa",i;
+  for(i=0;i<ESTILOS_BORDA.length;i++)if(ESTILOS_BORDA[i].id===estilo)nome=ESTILOS_BORDA[i].nome;
+  var chips=document.querySelectorAll(".chip-estilo");
+  for(i=0;i<chips.length;i++){
+    var ativo=chips[i].getAttribute("data-estilo")===estilo;
+    chips[i].classList.toggle("selecionada",ativo);
+    chips[i].setAttribute("aria-pressed",ativo?"true":"false");
+  }
+  var nomes=document.querySelectorAll(".estilo-nome");
+  for(i=0;i<nomes.length;i++)nomes[i].textContent=nome;
+  MOLDURA_TELA_CHAVE="";
+  desenharMolduraTela();
+  if(typeof agendarPreparoPdf==="function")agendarPreparoPdf();
+}
+(function(){
+  var grupos=document.querySelectorAll(".estilos"),g,i;
+  for(g=0;g<grupos.length;g++){
+    for(i=0;i<ESTILOS_BORDA.length;i++)(function(grupo,est){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="chip-estilo"+(est.id===ESTILO_BORDA?" selecionada":"");
+      b.setAttribute("data-estilo",est.id);
+      b.setAttribute("aria-pressed",est.id===ESTILO_BORDA?"true":"false");
+      b.setAttribute("aria-label","Borda "+est.nome.toLowerCase());
+      b.innerHTML='<span class="previa">'+previaEstiloSvg(est.id)+'</span><span>'+est.nome+'</span>';
+      b.addEventListener("click",function(){aplicarEstiloBorda(est.id);});
+      grupo.appendChild(b);
+    })(grupos[g],ESTILOS_BORDA[i]);
+  }
+  var timerResize=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(timerResize);
+    timerResize=setTimeout(desenharMolduraTela,120);
+  });
+})();
 function normalizarTexto(t){
   t=String(t).toLowerCase();
   if(t.normalize)t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -1200,6 +1345,7 @@ function mostrarPlano(d,seed){
   var editaveis=document.querySelectorAll("#folha [contenteditable]");
   for(var i=0;i<editaveis.length;i++){editaveis[i].setAttribute("spellcheck","true");editaveis[i].setAttribute("lang","pt-BR");}
   document.getElementById("resultado").style.display="block";
+  desenharMolduraTela();
   document.getElementById("resultado").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("data").value=new Date().toISOString().slice(0,10);
@@ -2014,14 +2160,112 @@ function opsItem(item,imagens){
   }
   return ops;
 }
+/* Um motivo da borda desenhado de forma vetorial no PDF, centrado em
+   (cx,cy) e na cor da borda, com os mesmos desenhos da tela. As
+   coordenadas locais seguem o desenho da tela (y para baixo) e são
+   viradas aqui para o sistema do PDF (y para cima). */
+function opsMotivoPdf(estilo,indice,cx,cy){
+  var cor=corPdf(COR_BORDA),clara=corClara(COR_BORDA,0.3),branco="1 1 1";
+  var s=0.72*(estilo==="borboletas"?0.84:1);
+  var giro=(estilo==="animais"&&indice%2===1)?0:(indice%2?-7:7);
+  var rad=giro*Math.PI/180,cosG=Math.cos(rad),sinG=Math.sin(rad);
+  function pt(x,y){
+    var xr=x*cosG-y*sinG,yr=x*sinG+y*cosG;
+    return (cx+xr*s).toFixed(2)+" "+(cy-yr*s).toFixed(2);
+  }
+  function elipse(ex,ey,rx,ry,rot,preenchimento,contorno){
+    var r=rot*Math.PI/180,cosR=Math.cos(r),sinR=Math.sin(r),k=0.5523,ops=[],t,a;
+    function ponto(px,py){return pt(ex+px*cosR-py*sinR,ey+px*sinR+py*cosR);}
+    function extremo(ang){return [rx*Math.cos(ang),ry*Math.sin(ang)];}
+    function derivada(ang){return [-rx*Math.sin(ang),ry*Math.cos(ang)];}
+    var inicio=extremo(0);
+    var caminho=ponto(inicio[0],inicio[1])+" m";
+    for(t=0;t<4;t++){
+      a=t*Math.PI/2;
+      var p0=extremo(a),p1=extremo(a+Math.PI/2),d0=derivada(a),d1=derivada(a+Math.PI/2);
+      caminho+=" "+ponto(p0[0]+k*d0[0],p0[1]+k*d0[1])+" "+
+        ponto(p1[0]-k*d1[0],p1[1]-k*d1[1])+" "+ponto(p1[0],p1[1])+" c";
+    }
+    caminho+=" h";
+    if(preenchimento)ops.push(preenchimento+" rg");
+    if(contorno)ops.push(contorno+" RG 0.9 w");
+    ops.push(caminho+" "+(preenchimento&&contorno?"B":(contorno?"S":"f")));
+    return ops;
+  }
+  function poligono(pontos,preenchimento){
+    var caminho=pt(pontos[0][0],pontos[0][1])+" m",i;
+    for(i=1;i<pontos.length;i++)caminho+=" "+pt(pontos[i][0],pontos[i][1])+" l";
+    return [preenchimento+" rg",caminho+" h f"];
+  }
+  var ops=[],i;
+  if(estilo==="coracoes"){
+    ops.push(cor+" rg");
+    ops.push(pt(0,6.5)+" m "+pt(-9.5,-1.5)+" "+pt(-7.5,-9)+" "+pt(-3.6,-9)+" c "+
+       pt(-1.2,-9)+" "+pt(0,-7.2)+" "+pt(0,-5.4)+" c "+
+       pt(0,-7.2)+" "+pt(1.2,-9)+" "+pt(3.6,-9)+" c "+
+       pt(7.5,-9)+" "+pt(9.5,-1.5)+" "+pt(0,6.5)+" c h f");
+  }else if(estilo==="flores"){
+    for(i=0;i<5;i++){
+      var a=i*72*Math.PI/180;
+      ops=ops.concat(elipse(5.2*Math.sin(a),-5.2*Math.cos(a),3.4,5,i*72,cor,null));
+    }
+    ops=ops.concat(elipse(0,0,2.7,2.7,0,branco,cor));
+    ops=ops.concat(elipse(0,0,1.1,1.1,0,cor,null));
+  }else if(estilo==="borboletas"){
+    ops=ops.concat(elipse(-5,-3.4,5,3.4,32,cor,null));
+    ops=ops.concat(elipse(5,-3.4,5,3.4,-32,cor,null));
+    ops=ops.concat(elipse(-4.4,3.6,4.2,3,-28,clara,null));
+    ops=ops.concat(elipse(4.4,3.6,4.2,3,28,clara,null));
+    function antena(sinal){
+      var p0=[0,-7.6],q=[sinal*3.2,-11],p1=[sinal*5.4,-11];
+      var c1=[p0[0]+2/3*(q[0]-p0[0]),p0[1]+2/3*(q[1]-p0[1])];
+      var c2=[p1[0]+2/3*(q[0]-p1[0]),p1[1]+2/3*(q[1]-p1[1])];
+      return pt(p0[0],p0[1])+" m "+pt(c1[0],c1[1])+" "+pt(c2[0],c2[1])+" "+pt(p1[0],p1[1])+" c";
+    }
+    ops.push(cor+" RG "+(1.2*s).toFixed(2)+" w 1 J "+antena(-1)+" "+antena(1)+" S");
+    ops=ops.concat(elipse(0,0.4,1.6,6,0,cor,null));
+    ops=ops.concat(elipse(0,-6.4,1.9,1.9,0,cor,null));
+  }else if(estilo==="animais"&&indice%2===1){ /* gatinho */
+    ops=ops.concat(poligono([[-6.6,-2.6],[-6.2,-9],[-1.4,-5.8]],cor));
+    ops=ops.concat(poligono([[6.6,-2.6],[6.2,-9],[1.4,-5.8]],cor));
+    ops=ops.concat(elipse(0,0.6,6.9,6.9,0,cor,null));
+    ops=ops.concat(elipse(-2.6,-0.6,1.15,1.15,0,branco,null));
+    ops=ops.concat(elipse(2.6,-0.6,1.15,1.15,0,branco,null));
+    ops=ops.concat(elipse(0,3.4,3,2,0,branco,null));
+    ops=ops.concat(poligono([[-1,2.2],[1,2.2],[0,3.5]],cor));
+  }else if(estilo==="animais"){ /* pegadinha */
+    ops=ops.concat(elipse(0,3.6,5,4.1,0,cor,null));
+    ops=ops.concat(elipse(-6.1,-2.2,2,2.9,-18,cor,null));
+    ops=ops.concat(elipse(-2.1,-4.7,2.1,3,-6,cor,null));
+    ops=ops.concat(elipse(2.1,-4.7,2.1,3,6,cor,null));
+    ops=ops.concat(elipse(6.1,-2.2,2,2.9,18,cor,null));
+  }
+  return ops;
+}
+/* Motivos repetidos ao longo da moldura do PDF, logo dentro da linha da
+   borda: não cobrem o texto (o conteúdo começa 16pt dentro da borda) e
+   não entram na margem branca de recorte. */
+function opsMolduraPdf(){
+  if(ESTILO_BORDA==="lisa")return [];
+  var largura=PDF_W-PDF_BORDA_X*2,altura=PDF_H-PDF_BORDA_Y*2;
+  var pos=posicoesMoldura(largura,altura,8.4,31),ops=[];
+  for(var i=0;i<pos.length;i++){
+    ops=ops.concat(opsMotivoPdf(ESTILO_BORDA,i,PDF_BORDA_X+pos[i][0],PDF_BORDA_Y+pos[i][1]));
+  }
+  return ops;
+}
 function opsPagina(itens,imagens,numPagina,totalPaginas){
   var ops=[];
   /* Borda colorida completa em volta do plano, afastada das beiras do
      papel pela margem branca de recorte. */
   ops.push(corPdf(COR_BORDA)+" RG 2.4 w "+PDF_BORDA_X+" "+PDF_BORDA_Y+" "+
     (PDF_W-PDF_BORDA_X*2)+" "+(PDF_H-PDF_BORDA_Y*2)+" re S");
-  ops.push(corPdf(COR_BORDA)+" RG 0.85 w "+(PDF_BORDA_X+5.5)+" "+(PDF_BORDA_Y+5.5)+" "+
-    (PDF_W-(PDF_BORDA_X+5.5)*2)+" "+(PDF_H-(PDF_BORDA_Y+5.5)*2)+" re S");
+  if(ESTILO_BORDA==="lisa"){
+    ops.push(corPdf(COR_BORDA)+" RG 0.85 w "+(PDF_BORDA_X+5.5)+" "+(PDF_BORDA_Y+5.5)+" "+
+      (PDF_W-(PDF_BORDA_X+5.5)*2)+" "+(PDF_H-(PDF_BORDA_Y+5.5)*2)+" re S");
+  }else{
+    ops=ops.concat(opsMolduraPdf());
+  }
   var i=0;
   while(i<itens.length){
     if(!itens[i].bg){i++;continue;}
@@ -2036,8 +2280,10 @@ function opsPagina(itens,imagens,numPagina,totalPaginas){
   /* Numeração discreta da folha, conforme a ABNT, dentro da borda para
      continuar no plano depois do recorte. */
   var rotuloPagina=String(numPagina);
+  var decorada=ESTILO_BORDA!=="lisa";
   ops=ops.concat(opsPecas([{t:rotuloPagina,b:false,c:"#666666"}],
-    PDF_W-PDF_BORDA_X-12-larguraTexto(rotuloPagina,false,7.5),PDF_BORDA_Y+9,7.5));
+    PDF_W-PDF_BORDA_X-(decorada?24:12)-larguraTexto(rotuloPagina,false,7.5),
+    PDF_BORDA_Y+(decorada?20:9),7.5));
   return ops.join("\n");
 }
 function bytesLatim(s){
@@ -2252,7 +2498,7 @@ function nomeArquivoPdf(){
 }
 function assinaturaPdfAtual(nome,incluirImagens){
   var folha=document.getElementById("folha");
-  var base=(folha?folha.innerHTML:"")+"|"+COR_BORDA+"|"+nome;
+  var base=(folha?folha.innerHTML:"")+"|"+COR_BORDA+"|"+ESTILO_BORDA+"|"+nome;
   if(incluirImagens)
     base+="|img:"+((IMAGENS_PDF&&IMAGENS_PDF[0])?"1":"0")+((IMAGENS_PDF&&IMAGENS_PDF[1])?"1":"0");
   return hash(base)+":"+base.length;
@@ -2514,6 +2760,7 @@ document.getElementById("form").addEventListener("submit",function(){
   folha.addEventListener("input",agendarPreparoPdf);
   if(window.MutationObserver){
     new MutationObserver(function(){
+      desenharMolduraTela();
       if(!PREPARANDO_PDF)agendarPreparoPdf();
     }).observe(folha,{childList:true,subtree:true,characterData:true});
   }
