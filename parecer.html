@@ -201,7 +201,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 
     <label class="flabel" for="desc">Digite sobre o estudante</label>
     <textarea id="desc" placeholder="Ex.: É carinhosa, compartilha os brinquedos, corre e pula no parque, adora pintar e ouvir histórias, já fala frases curtas e conta até cinco."></textarea>
-    <p class="hint">Escreva como você fala no dia a dia, mesmo com erros de escrita. Ao tocar em OK, a IA reescreve o que você descreveu em palavras pedagógicas, de acordo com a BNCC, acrescentando sobre o estudante em cada campo de experiência, sem modificar o corpo do texto do modelo. Se a criança ainda não faz alguma coisa, escreva “não” normalmente — por exemplo, “não compartilha os brinquedos”: o parecer registra isso como aprendizagem em processo, sem trocar o sentido do que você escreveu.</p>
+    <p class="hint">Escreva como você fala no dia a dia, mesmo com erros de escrita. Ao tocar em OK, a IA reescreve o que você descreveu em palavras pedagógicas, de acordo com a BNCC, acrescentando sobre o estudante em cada campo de experiência, sem modificar o corpo do texto do modelo. Se a criança ainda não faz alguma coisa, escreva “não” normalmente — por exemplo, “não faz a atividade”, “não reconhece a letra do nome”, “fala difícil de compreender” ou “faz com auxílio da professora”: o parecer registra isso como aprendizagem em processo, com mediação, sem trocar o sentido do que você escreveu.</p>
 
     <div class="grid2">
       <div>
@@ -387,7 +387,7 @@ var TOPICS = [
  [0,"ajuda",/ajuda (os |as )?(colegas|amigos|outros)|cuida (dos|das) colegas|preocupa/,null,
   "{N} demonstra atitudes de cuidado com os colegas, oferecendo ajuda e percebendo as necessidades do outro nas vivências cotidianas.",
   "{N} vem sendo incentivad{a} a cooperar com os colegas nas vivências cotidianas, percebendo gradativamente as necessidades do outro com a mediação dos adultos."],
- [0,"combinados",/espera (a|sua) vez|respeita (os )?combinados|segue (as )?regras|entende os combinados/,/impaciente|nao obedece|desobedece|nao segue os combinados/,
+ [0,"combinados",/espera (a|sua) vez|aguarda (a|sua) vez|respeita (os )?combinados|segue (as )?regras|entende os combinados/,/impaciente|nao obedece|desobedece|nao segue os combinados/,
   "{N} vem compreendendo os combinados de convivência, aguardando sua vez e participando das propostas coletivas com respeito ao grupo.",
   "{N} encontra-se em processo de aprendizagem dos combinados de convivência, contando com a mediação da professora para aguardar sua vez e participar das propostas coletivas."],
  [0,"conflito",/morde|bate (nos|nas|no|na|em)|empurra (os|as|o|a) (colegas|amigos|criancas|outros)|briga (com|muito|pelos|pelo)|se envolve em conflitos|muitos conflitos/,/resolve (os )?conflitos|convive (bem|com respeito)/,
@@ -406,7 +406,7 @@ var TOPICS = [
   "{N} participa das propostas e das brincadeiras coletivas com envolvimento, interagindo com colegas e adultos nas vivências do grupo.",
   "{N} vem sendo incentivad{a} a participar das propostas e das brincadeiras coletivas, ampliando gradativamente seu envolvimento com o grupo, com a mediação da professora."],
  [0,"brinca-sozinha",/brinca sozinh|prefere ficar sozinh|gosta de ficar sozinh|brinca isolad|brinca pouco/,/brinca (junto|com os colegas|com as criancas|com os amigos)/,
-  "{N} também vivencia momentos de brincadeira individual, explorando materiais em seu próprio ritmo, e vem ampliando gradativamente sua participação nas brincadeiras com os colegas.",
+  "{N} também vivencia momentos de brincadeira individual, explorando materiais em seu próprio ritmo, e encontra-se em processo de ampliação de sua participação nas brincadeiras com os colegas, necessitando de mediação e acolhimento.",
   "{N} demonstra interesse pelas brincadeiras com os colegas, participando das vivências coletivas com envolvimento e fortalecendo seus vínculos com o grupo."],
  [0,"desculpas",/pede desculpas|reconhece o erro|percebe quando machuca/,null,
   "{N} vem percebendo as consequências de suas atitudes nas relações, buscando reparar situações de conflito com a mediação dos adultos.",
@@ -495,7 +495,7 @@ var TOPICS = [
   "{N} demonstra criatividade em suas produções, inventando formas de expressão com os materiais oferecidos.",
   "{N} vem sendo estimulad{a} a criar e expressar-se com os materiais oferecidos, ampliando gradativamente suas possibilidades de produção."],
  /* 3 — Escuta, fala, pensamento e imaginação */
- [3,"fala",/fala (frases|bem|muito|bastante)|frases (curtas|completas|longas)|\bconversa\b|conversando|comunicativ|falante|\bfala\b|\bfalar\b/,/poucas palavras|fala pouco|ainda nao fala|nao fala|balbucia|balbuciando|sons e gestos|se comunica por gestos/,
+ [3,"fala",/fala (frases|bem|muito|bastante)|frases (curtas|completas|longas)|\bconversa\b|conversando|comunicativ|falante|\bfala\b|\bfalar\b/,/poucas palavras|fala pouco|ainda nao fala|nao fala|balbucia|balbuciando|sons e gestos|se comunica por gestos|fala dificil|dificil de (compreender|entender)|nao consegue ser compreendido|nao se faz compreender/,
   "{N} comunica-se oralmente com desenvoltura, formando frases e participando das conversas com colegas e adultos.",
   "{N} comunica desejos e necessidades por meio de gestos, expressões e vocalizações, ampliando gradativamente suas possibilidades de linguagem oral, com a mediação da professora."],
  [3,"vocabulario",/palavras novas|vocabulario|aprendeu (a )?falar|nomeia (os |as )?(objetos|pessoas)|fala o nome|diz o nome/,null,
@@ -510,7 +510,7 @@ var TOPICS = [
  [3,"fazdeconta",/faz de conta|imagina|imaginacao|brinca de (casinha|mercado|medico|escola)|\bcasinha\b|fantasia/,null,
   "{N} envolve-se nas brincadeiras de faz de conta, criando enredos, assumindo papéis e exercitando sua imaginação.",
   "{N} vem sendo incentivad{a} a envolver-se nas brincadeiras de faz de conta, criando enredos e assumindo papéis com a mediação dos adultos, exercitando gradativamente sua imaginação."],
- [3,"comandos",/entende (os )?comandos|entende (as )?orientacoes|compreende (o que|as orientacoes)|atende (ao|o) chamado|responde quando cham/,/nao entende|nao compreende|nao atende/,
+ [3,"comandos",/entende (os )?comandos|entende (as )?orientacoes|compreende (o que|as orientacoes)|atende (ao|o) chamado|responde quando cham/,/nao entende (os|as|o que|orientacoes|comandos)|nao compreende (os|as|o que|orientacoes|comandos)/,
   "{N} compreende as orientações e os comandos simples do cotidiano, respondendo às solicitações dos adultos.",
   "{N} encontra-se em processo de compreensão das orientações e dos comandos simples do cotidiano, contando com a mediação da professora e com linguagem clara e acolhedora."],
  [3,"imita",/\bimita\b|imitando|imitar|imitacao/,null,
@@ -518,12 +518,12 @@ var TOPICS = [
   "{N} vem sendo estimulad{a} a imitar gestos, sons e ações de colegas e adultos, ampliando gradativamente suas formas de comunicação e aprendizagem."],
  [3,"escrita",/reconhece (o )?nome|reconhece (a )?letra|reconhece letras|\bletras\b|linguagem escrita|\bescreve\b|escrever|escrita espontanea/,null,
   "{N} demonstra interesse pela linguagem escrita, reconhecendo gradativamente seu nome e as letras presentes no ambiente.",
-  "{N} encontra-se em processo de reconhecimento de seu nome e das letras presentes no ambiente, sendo incentivad{a} a interessar-se pela linguagem escrita com a mediação da professora."],
+  "{N} ainda se encontra em processo de reconhecimento da letra inicial do próprio nome e das letras presentes no ambiente, necessitando de mais vivências e da mediação da professora para avançar nessa aprendizagem."],
  [3,"repete",/canta (as )?musicas|repete (as )?palavras|repete o que|repete palavras/,null,
   "{N} repete palavras e trechos de canções e histórias, ampliando seu repertório de linguagem oral.",
   "{N} vem sendo incentivad{a} a repetir palavras e trechos de canções e histórias, ampliando gradativamente seu repertório de linguagem oral."],
  /* 4 — Espaços, tempos, quantidades, relações e transformações */
- [4,"conta",/conta ate|contagem|\bnumeros\b|numerais|quantidades|conta (os|as|objetos)|conta sozinh|\bcontar\b/,null,
+ [4,"conta",/conta ate|contagem|\bnumeros\b|numerais|quantidades|conta (os|as|objetos)|conta sozinh|\bcontar\b|\bconta\b(?!\s+(historia|historias|narrativas))|\bcontando\b(?!\s+(historia|historias))/,null,
   "{N} participa de situações de contagem no cotidiano, relacionando quantidades e familiarizando-se com os numerais.",
   "{N} encontra-se em processo de aprendizagem das situações de contagem no cotidiano, relacionando gradativamente quantidades e familiarizando-se com os numerais, com a mediação da professora."],
  [4,"compara",/grande e pequeno|\btamanhos\b|\bmaior\b|\bmenor\b|\bcompara\b|comparando|comparar/,null,
@@ -538,7 +538,7 @@ var TOPICS = [
  [4,"agua-mistura",/\bagua\b|areia|mistura|misturas|\bterra\b|\blama\b/,null,
   "{N} explora materiais como água, areia e tintas, percebendo transformações de cor, textura e consistência nas misturas.",
   "{N} vem sendo incentivad{a}, com acolhimento, a explorar materiais como água e areia, percebendo gradativamente transformações de cor, textura e consistência."],
- [4,"organiza",/organiza (os |as )?(materiais|brinquedos|objetos)|guarda (os )?brinquedos|arruma|separa (por|os objetos|as pecas)|classifica|agrupa/,null,
+ [4,"organiza",/organiza (os |as )?(materiais|brinquedos|objetos)|guarda (os |as )?(brinquedos|materiais|objetos)|arruma|separa (por|os objetos|as pecas)|classifica|agrupa/,null,
   "{N} participa da organização dos materiais e brinquedos, agrupando e separando objetos conforme suas características.",
   "{N} vem sendo incentivad{a} a participar da organização dos materiais e brinquedos, agrupando e separando objetos com a mediação da professora."],
  [4,"rotina",/\brotina\b|ontem|amanha|calendario|antes e depois|nocao de tempo/,null,
@@ -556,9 +556,9 @@ var TOPICS = [
  [4,"animais",/conhece (os )?animais|nomeia (os )?animais|gosta de animais|\banimais\b/,null,
   "{N} reconhece e nomeia animais presentes em seu cotidiano, demonstrando curiosidade por seus modos de vida e ambientes.",
   "{N} vem sendo incentivad{a} a conhecer os animais presentes em seu cotidiano, observando seus modos de vida e ambientes com a mediação da professora."],
- [3,"atencao",/atent[ao]|concentrad[ao]|presta atencao|mantem a atencao/,/distraid[ao]|desatent[ao]|sem concentracao|nao presta atencao|dificuldade de concentracao|dificuldade de atencao/,
+ [3,"atencao",/atent[ao]|concentrad[ao]|presta atencao|prestando atencao|mantem a atencao/,/distraid[ao]|desatent[ao]|desligad[ao]|dispers[ao]|sem concentracao|nao presta atencao|nao prestando atencao|dificuldade de concentracao|dificuldade de atencao/,
   "{N} mantém a atenção nas propostas e nas escutas coletivas, participando das vivências com envolvimento.",
-  "{N} encontra-se em processo de construção da atenção e da concentração nas propostas, necessitando de mais vivências e da mediação da professora, que organiza tempos e espaços acolhedores para favorecer seu envolvimento."],
+  "{N} encontra-se em processo de construção da atenção e da concentração nas propostas e nos momentos de explicação coletiva, pois sua atenção ainda se dispersa com facilidade para outros elementos do ambiente, necessitando de mediação mais próxima e individualizada da professora e de mais vivências para favorecer seu envolvimento."],
  [3,"memoria",/memoria|lembra (das|de|o que)|recorda/,/esquece|nao lembra|dificuldade de memoria/,
   "{N} recorda vivências, canções e acontecimentos do cotidiano, relacionando-os às novas aprendizagens.",
   "{N} vem construindo gradativamente sua memória nas vivências cotidianas, com a mediação da professora e mais oportunidades de recordar canções, histórias e acontecimentos, respeitando seu ritmo."],
@@ -567,7 +567,20 @@ var TOPICS = [
   "{N} encontra-se em processo de construção da linguagem oral, avançando gradativamente na pronúncia das palavras com a mediação da professora e vivências de escuta, conversa e brincadeiras cantadas."],
  [0,"medo",/segur[ao]|confiante|sem medo/,/medo|receio|insegur[ao]/,
   "{N} vivencia as propostas com confiança e segurança, explorando espaços, materiais e relações com o grupo.",
-  "{N} vem sendo acolhid{a} nas vivências para construir gradativamente confiança e segurança, necessitando de mais oportunidades de exploração com a mediação da professora, respeitando seu ritmo e suas potencialidades."]
+  "{N} vem sendo acolhid{a} nas vivências para construir gradativamente confiança e segurança, necessitando de mais oportunidades de exploração com a mediação da professora, respeitando seu ritmo e suas potencialidades."],
+ /* temas de negação frequente: nunca inverter o sentido */
+ [3,"atividades",/faz (as |a )?(atividades|atividade|propostas|proposta|tarefas|tarefa)|realiza (as |a )?(atividades|atividade|propostas|proposta)|participa das atividades/,/nao faz\b(?!\s+(xixi|coco|amigos|amizades))|nao realiza\b|recusa (a |as )?(atividade|atividades|proposta|propostas)|evita (a |as )?(atividade|atividades)|ainda nao consegue|nao consegue realizar|faz (as atividades )?com (o )?(auxilio|ajuda|apoio)|realiza (as atividades )?com (o )?(auxilio|ajuda|apoio)|so faz com (ajuda|auxilio)/,
+  "{N} realiza as atividades propostas com envolvimento e crescente autonomia, participando das vivências com interesse.",
+  "{N} encontra-se em processo de construção de sua autonomia na realização das atividades propostas, necessitando do auxílio e da mediação da professora e de mais vivências para avançar gradativamente."],
+ [0,"responde-nome",/atende (quando|ao ser) cham|responde (quando|ao ser) cham|atende pelo nome|responde ao nome|atende prontamente/,/nunca atende|nao atende|so atende quando|atende somente quando|precisa repetir|repete olhando|demora a atender|atende depois de repetir/,
+  "{N} responde ao ser chamado pelo nome, voltando sua atenção para quem o chama nas interações cotidianas.",
+  "{N} encontra-se em processo quanto a responder ao ser chamado pelo nome, necessitando que a professora repita a chamada olhando para {ela} e de mediação acolhedora nas interações cotidianas."],
+ [0,"sensibilidade",/aceita (as )?orientacoes|aceita ser chamado|reage bem as orientacoes/,/resmunga|quer chorar|chora quando (chamad|corrigid|orientad)|chamad[oa] atencao|chamando (a )?atencao|nao aceita orientacao|fica irritad|se irrita/,
+  "{N} acolhe as orientações dos adultos nas vivências cotidianas, participando dos combinados com crescente segurança.",
+  "Diante de orientações e chamadas de atenção, {N} demonstra sensibilidade, por vezes resmungando e apresentando vontade de chorar, necessitando de acolhimento, escuta e mediação da professora para compreender os combinados e se reorganizar."],
+ [3,"fala-compreensao",/fala com clareza|se faz compreender|fala de forma clara|compreendido com facilidade/,/fala dificil|dificil de (compreender|entender)|nao consegue ser compreendido|nao conseguir ser compreendido|nao se faz compreender|irrita[^.]*ser compreendido|frustra[^.]*ser compreendido/,
+  "{N} expressa-se oralmente com clareza crescente, fazendo-se compreender por colegas e adultos nas conversas cotidianas.",
+  "{N} encontra-se em processo de construção de sua linguagem oral, pois sua fala ainda é de difícil compreensão, o que por vezes gera frustração por não conseguir se fazer compreender, necessitando de escuta acolhedora, mediação da professora e mais vivências de comunicação."]
 ];
 
 function fill(tpl, nome, genero){
@@ -594,6 +607,9 @@ function trechoAntes(t, idx){
   return t.slice(ini, idx);
 }
 function negadoAntes(t, idx, encontrado){
+  /* "irrita por não conseguir ser compreendido" já descreve a dificuldade:
+     o "não" faz parte do sentido e nunca vira afirmação positiva */
+  if(/^(irrita|frustra)/.test(encontrado || "")) return false;
   var palavras = trechoAntes(t, idx).trim().split(/\s+/).filter(Boolean).slice(-8);
   var trecho = " " + palavras.join(" ") + " ";
   /* "não tem dificuldade para compartilhar" é afirmação, não negação;
@@ -602,12 +618,13 @@ function negadoAntes(t, idx, encontrado){
   if(!/^dificuldade/.test(encontrado || "") &&
      /\b(nao|nunca) (tem|apresenta|demonstra) dificuldade\b|\bsem dificuldade\b/.test(trecho)) return false;
   if(/^dificuldade/.test(encontrado || "") && palavras[palavras.length - 1] === "sem") return true;
-  if(/\b(nao|nunca|jamais|nem|raramente|evita|evitou|recusa|recusou|dificuldade|dificuldades)\b/.test(trecho)) return true;
-  if(/\bprecisa de (ajuda|auxilio|apoio)\b/.test(trecho)) return true;
+  if(/\b(nao|nunca|jamais|nem|raramente|dificilmente|evita|evitou|recusa|recusou|dificuldade|dificuldades|dificil)\b/.test(trecho)) return true;
+  if(/\bprecisa (de|da|do) (ajuda|auxilio|apoio|mediacao)\b/.test(trecho)) return true;
   if(/\bmedo de\b/.test(trecho)) return true;
   if(/\bsem (conseguir|querer|interesse)\b/.test(trecho)) return true;
   if(/\bcusta a\b/.test(trecho)) return true;
-  if(palavras.length && palavras[palavras.length - 1] === "mal") return true;
+  if(palavras.length && (palavras[palavras.length - 1] === "mal" ||
+     palavras[palavras.length - 1] === "sem")) return true;
   for(var i = 0; i < palavras.length; i++){
     if(/^(pouco|pouca|poucos|poucas)$/.test(palavras[i]) &&
        palavras[i - 1] !== "um" && palavras[i - 1] !== "uma") return true;
@@ -615,18 +632,517 @@ function negadoAntes(t, idx, encontrado){
   return false;
 }
 function negadoDepois(t, fim){
-  var resto = t.slice(fim, fim + 48).split(/[.!?;,\n]|\s+mas\s+|\s+e\s+/)[0];
-  var palavras = resto.trim().split(/\s+/).filter(Boolean).slice(0, 4);
+  var resto = t.slice(fim, fim + 56).split(/[.!?;,\n]|\s+mas\s+|\s+e\s+/)[0];
+  var palavras = resto.trim().split(/\s+/).filter(Boolean).slice(0, 5);
   var trecho = " " + palavras.join(" ") + " ";
-  if(/\b(pouco|pouca|poucos|poucas|raramente|mal)\b/.test(trecho)) return true;
-  if(/\bcom (ajuda|auxilio|apoio)\b/.test(trecho)) return true;
+  if(/\b(pouco|pouca|poucos|poucas|raramente|dificilmente|mal|dificil)\b/.test(trecho)) return true;
+  if(/\bcom (o |a )?(ajuda|auxilio|apoio|mediacao)\b/.test(trecho)) return true;
+  if(/\b(somente|apenas|so) com (ajuda|auxilio|apoio)\b/.test(trecho)) return true;
   if(/\bquase nunca\b/.test(trecho)) return true;
   return false;
 }
 
+/* Temas em que a primeira frase já é a de processo (dificuldade descrita)
+   e a segunda é a positiva; nos demais, é o contrário. */
+var TOPICOS_INVERTIDOS = {sociabilidade:1, adaptacao:1, conflito:1,
+  "brinca-sozinha":1, agitacao:1, medo:1};
+function fraseProcesso(topic){
+  return TOPICOS_INVERTIDOS[topic[1]] ? topic[4] : topic[5];
+}
+function clausulaEm(t, pos){
+  var ini = 0, fim = t.length, i;
+  [".", "!", "?", ";", ",", "\n"].forEach(function(s){
+    i = t.lastIndexOf(s, pos - 1); if(i + 1 > ini) ini = i + 1;
+    i = t.indexOf(s, pos); if(i >= 0 && i < fim) fim = i;
+  });
+  [" mas ", " porem ", " contudo ", " e "].forEach(function(s){
+    i = t.lastIndexOf(s, pos - 1); if(i >= 0 && i + s.length > ini) ini = i + s.length;
+    i = t.indexOf(s, pos); if(i >= 0 && i < fim) fim = i;
+  });
+  return {ini: ini, fim: fim, texto: t.slice(ini, fim)};
+}
+function modoDaClausula(texto){
+  return /\b(nao|nunca|jamais|recusa|recusou|evita|evitou|raramente)\b/.test(texto)
+    ? "negacao" : "auxilio";
+}
+
+/* ---------- reconciliação com o corpo do texto ----------
+   Se a professora descreveu que a criança ainda não faz algo, nenhum
+   trecho pronto do modelo (ou do arquivo do Drive) pode afirmar o
+   contrário: a afirmação é reescrita em linguagem de processo, sem
+   mexer no restante do texto. */
+var VERBOS_AFIRMATIVOS = ("reconhece identifica realiza faz participa consegue sabe conhece compreende entende atende responde escuta ouve fala conversa expressa comunica interage brinca compartilha ajuda cuida respeita segue aguarda espera corre pula salta sobe desce anda caminha engatinha equilibra come bebe alimenta lava escova veste dorme descansa chuta arremessa rasga amassa enrola pinta desenha rabisca cola recorta modela canta danca imita pergunta cria inventa conta escreve registra lembra recorda pronuncia articula explora investiga observa vivencia amplia desenvolve aperfeicoa mantem presta formula descreve reconta classifica agrupa compara nomeia percebe demonstra apresenta utiliza usa guarda organiza monta encaixa segura amarra abotoa fecha abre avancou ampliou desenvolveu aprendeu conquistou participou participaram interagiu explorou vivenciou realizou demonstrou apresentou reconheceu identificou compreendeu entendeu atendeu respondeu escutou ouviu falou expressou comunicou brincou compartilhou ajudou respeitou seguiu aguardou esperou correu pulou saltou subiu desceu andou comeu bebeu lavou escovou dormiu pintou desenhou colou recortou modelou cantou dancou imitou perguntou criou contou escreveu registrou lembrou observou aperfeicoou formulou descreveu recontou classificou agrupou comparou nomeou percebeu utilizou usou conseguiu soube conheceu guardou organizou montou encaixou segurou amarrou acompanhou acompanharam participando realizando utilizando explorando vivenciando expressando comunicando interagindo brincando compartilhando ajudando cuidando respeitando seguindo aguardando esperando correndo pulando saltando subindo descendo andando caminhando engatinhando comendo bebendo lavando escovando dormindo chutando rasgando amassando enrolando pintando desenhando rabiscando colando recortando modelando cantando dancando imitando perguntando criando inventando contando escrevendo registrando lembrando recordando pronunciando investigando observando ampliando desenvolvendo aperfeicoando mantendo formulando descrevendo recontando classificando agrupando comparando nomeando reconhecendo identificando percebendo demonstrando apresentando fazendo usando conseguindo sabendo conhecendo compreendendo entendendo atendendo respondendo escutando ouvindo falando conversando guardando organizando montando encaixando segurando amarrando").split(" ");
+var RE_AFIRMATIVO = new RegExp("\\b(" + VERBOS_AFIRMATIVOS.join("|") + ")\\b");
+var RE_PROCESSO = /em processo|processo de (aprendizagem|construcao|reconhecimento|desenvolvimento|ampliacao|experimentacao|adaptacao|participacao|realizacao)|encontra-se|necessitando|necessita de|mediacao para|com (o |a )?(ajuda|auxilio|apoio)\b|com acompanhamento|solicitando ajuda|tentativas de|em construcao|aprendizagem quanto|vem (sendo|aprendendo|construindo|ampliando|desenvolvendo|compreendendo|percebendo)\b|sendo (incentivad|estimulad|mediad|convidad|acolhid)|foi (incentivad|estimulad|mediad|convidad|acolhid)|foram (incentivad|estimulad|mediad|convidad|acolhid)|(ampliando|desenvolvendo|construindo|reconhecendo|percebendo|aprendendo|explorando|participando) gradativamente|gradativamente (ampliando|desenvolvendo|construindo|reconhecendo|percebendo|aprendendo)|(ampliando|desenvolvendo|construindo|reconhecendo|percebendo|aprendendo|explorando|participando) progressivamente|aproximar-se progressivamente|aproximando-se progressivamente/;
+
+var RECONCILIA = {
+  "compartilha": {stems: /compartilh|partilh/, trocas: [
+    [/compartilha (os |as |o |a )?(objetos|brinquedos|materiais|descobertas)/gi, "encontra-se em processo de aprendizagem da partilha de $2"],
+    [/compartilha\b/gi, "encontra-se em processo de aprendizagem da partilha"]]},
+  "escrita": {stems: /\bnome\b|\bnomes\b|letra|escrit/, excecoes: /nomeando numeros|nomeia os numeros|chamad[oa] pelo nome|chama pelo nome|nomes escritos|numerais/, trocas: [
+    [/reconhece a letra inicial do (seu|pr[óo]prio) nome/gi, "encontra-se em processo de reconhecimento da letra inicial do próprio nome"],
+    [/reconhece a letra\b/gi, "encontra-se em processo de reconhecimento da letra"],
+    [/reconhece gradativamente (seu|o) nome/gi, "encontra-se em processo de reconhecimento do próprio nome"],
+    [/identifica o pr[óo]prio nome e o dos colegas/gi, "encontra-se em processo de identificação do próprio nome e do nome dos colegas"],
+    [/identifica o pr[óo]prio nome/gi, "encontra-se em processo de identificação do próprio nome"],
+    [/reconhece (seu|o) nome/gi, "encontra-se em processo de reconhecimento do próprio nome"],
+    [/registra o nome/gi, "encontra-se em processo de registro do próprio nome"],
+    [/escreve (o|seu) nome/gi, "encontra-se em processo de escrita do próprio nome"],
+    [/reconhece[^,;]*escrita/gi, "encontra-se em processo de reconhecimento da escrita"],
+    [/reconhece (a |as )?letras?/gi, "encontra-se em processo de reconhecimento das letras"],
+    [/produz escrita espont[âa]nea/gi, "vivencia propostas de escrita espontânea com mediação, em processo de reconhecimento das letras"],
+    [/produz narrativas orais e escritas/gi, "vivencia propostas de produção de narrativas orais e escritas com mediação, em processo de reconhecimento das letras"],
+    [/vivencia jogos e brincadeiras que envolvam a escrita/gi, "vivencia, com mediação, jogos e brincadeiras que envolvam a escrita, em processo de reconhecimento das letras"],
+    [/explora jornais, livros de receitas e outros materiais escritos/gi, "vivencia, com mediação, propostas com jornais, livros de receitas e outros materiais escritos, em processo de reconhecimento das letras"]]},
+  "fala": {stems: /\bfala\b|\bfalas\b|conversa|\bfrases\b/, excecoes: /fala d(os|as) colegas/, trocas: [
+    [/comunica-se oralmente com desenvoltura/gi, "encontra-se em processo de construção de sua linguagem oral, necessitando de escuta acolhedora e mediação"],
+    [/organizando suas falas de forma l[óo]gica e sequenciada/gi, "em processo de organização de suas falas, necessitando de escuta acolhedora e mediação"],
+    [/formula e responde a perguntas/gi, "encontra-se em processo de formulação e resposta a perguntas, com a mediação da professora"]]},
+  "fala-compreensao": {stems: /\bfala\b|\bfalas\b|ser compreendido|clareza|pronuncia|articul/, excecoes: /fala d(os|as) colegas/, trocas: [
+    [/comunica-se oralmente com desenvoltura/gi, "encontra-se em processo de construção de sua linguagem oral, necessitando de escuta acolhedora e mediação"],
+    [/organizando suas falas de forma l[óo]gica e sequenciada/gi, "em processo de organização de suas falas, necessitando de escuta acolhedora e mediação"],
+    [/fala com clareza/gi, "encontra-se em processo de construção da clareza de sua fala, necessitando de escuta acolhedora e mediação"],
+    [/sua fala (é|e) clara/gi, "sua fala ainda se encontra em processo de construção, sendo de difícil compreensão e necessitando de escuta acolhedora e mediação"],
+    [/fala (é|e) clara/gi, "fala ainda se encontra em processo de construção, sendo de difícil compreensão e necessitando de escuta acolhedora e mediação"],
+    [/pronuncia[^,;]*com clareza/gi, "encontra-se em processo de aperfeiçoamento da pronúncia das palavras, com a mediação da professora"],
+    [/formula e responde a perguntas/gi, "encontra-se em processo de formulação e resposta a perguntas, com a mediação da professora"],
+    [/cria e conta hist[óo]rias oralmente com clareza e conex[ãa]o/gi, "vem sendo incentivado(a) a criar e contar histórias oralmente, em processo de construção de sua linguagem oral, necessitando de escuta acolhedora e mediação"],
+    [/cria e conta hist[óo]rias oralmente[^,;]*, com clareza e conex[ãa]o/gi, "vem sendo incentivado(a) a criar e contar histórias oralmente, em processo de construção de sua linguagem oral, necessitando de escuta acolhedora e mediação"],
+    [/conta hist[óo]rias oralmente com clareza/gi, "vem sendo incentivado(a) a contar histórias oralmente, em processo de construção de sua linguagem oral, necessitando de escuta acolhedora e mediação"]]},
+  "atencao": {stems: /atent|concentra|atencao|desligad/, excecoes: /estimulando a concentracao|estimula a atencao|estimulando a atencao/, trocas: [
+    [/consegue escutar atentamente[^.]*aguardando sua vez de participar/gi, "encontra-se em processo de construção da escuta atenta e da atenção nas propostas, necessitando de mediação mais próxima e individualizada"],
+    [/presta aten[çc][aã]o/gi, "encontra-se em processo de construção da atenção nas propostas, necessitando de mediação mais próxima"],
+    [/mant[ée]m a aten[çc][aã]o/gi, "encontra-se em processo de construção da atenção nas propostas, necessitando de mediação mais próxima"],
+    [/escuta atentamente/gi, "encontra-se em processo de construção da escuta atenta, necessitando de mediação mais próxima"],
+    [/consegue escutar/gi, "encontra-se em processo de construção da escuta atenta, necessitando de mediação mais próxima"],
+    [/mant[ée]m-se atento\(a\)/gi, "encontra-se em processo de construção da atenção, necessitando de mediação mais próxima"],
+    [/mant[ée]m-se atento/gi, "encontra-se em processo de construção da atenção, necessitando de mediação mais próxima"]]},
+  "responde-nome": {stems: /atende|responde quando|chamad[oa] pelo nome/, trocas: [
+    [/atende prontamente/gi, "encontra-se em processo quanto a responder ao ser chamado pelo nome, necessitando que a chamada seja repetida com mediação acolhedora"],
+    [/atende ao chamado/gi, "encontra-se em processo quanto a responder ao ser chamado pelo nome, necessitando que a chamada seja repetida com mediação acolhedora"],
+    [/responde quando (é |e )?chamad[oa]/gi, "encontra-se em processo quanto a responder ao ser chamado pelo nome, necessitando que a chamada seja repetida com mediação acolhedora"],
+    [/atende pelo nome/gi, "encontra-se em processo quanto a responder ao ser chamado pelo nome, necessitando que a chamada seja repetida com mediação acolhedora"]]},
+  "comandos": {stems: /compreende|entende|orientacoes|comandos/, excecoes: /compreende historias|entende historias/, trocas: [
+    [/compreende as orienta[çc][oõ]es/gi, "encontra-se em processo de compreensão das orientações, necessitando de mediação e linguagem clara e acolhedora"],
+    [/entende os comandos/gi, "encontra-se em processo de compreensão dos comandos simples, necessitando de mediação"],
+    [/compreende os comandos/gi, "encontra-se em processo de compreensão dos comandos simples, necessitando de mediação"]]},
+  "atividades": {stems: /atividades|participa de propostas|participa das propostas|realiza propostas|faz as propostas/,
+    trocasNegacao: [
+      [/participa das (atividades|propostas) com autonomia/gi, "encontra-se em processo de participação nas $1 propostas, necessitando do auxílio e da mediação da professora"],
+      [/participa de (atividades|propostas) com autonomia/gi, "encontra-se em processo de participação nas $1 propostas, necessitando do auxílio e da mediação da professora"],
+      [/(realiza|faz) as (atividades|propostas) com autonomia/gi, "encontra-se em processo de realização das $2 propostas, necessitando do auxílio e da mediação da professora"],
+      [/participa de momentos de atividades/gi, "encontra-se em processo de participação nos momentos de atividades propostas, necessitando do auxílio e da mediação da professora"],
+      [/explora atividades/gi, "encontra-se em processo de exploração das atividades propostas, necessitando do auxílio e da mediação da professora"],
+      [/participa de (atividades|propostas)/gi, "encontra-se em processo de participação nas $1 propostas, necessitando de mediação e de mais vivências para se envolver"],
+      [/participa das (atividades|propostas)/gi, "encontra-se em processo de participação nas $1 propostas, necessitando de mediação e de mais vivências para se envolver"],
+      [/participando de (atividades|propostas)/gi, "encontrando-se em processo de participação nas $1 propostas, necessitando de mediação e de mais vivências"],
+      [/(participando d[ae] [^,;]*? e) de atividades que/gi, "$1 de atividades, em processo de participação com mediação, que"],
+      [/realiza (as )?(atividades|propostas)/gi, "encontra-se em processo de realização das $2 propostas, necessitando do auxílio e da mediação da professora"],
+      [/faz (as )?(atividades|propostas)/gi, "encontra-se em processo de realização das $2 propostas, necessitando do auxílio e da mediação da professora"]],
+    trocasAuxilio: [
+      [/participa das (atividades|propostas) com autonomia/gi, "participa, com o auxílio e a mediação da professora, das $1, em processo de construção de sua autonomia"],
+      [/participa de (atividades|propostas) com autonomia/gi, "participa, com o auxílio e a mediação da professora, de $1, em processo de construção de sua autonomia"],
+      [/(realiza|faz) as (atividades|propostas) com autonomia/gi, "realiza, com o auxílio e a mediação da professora, as $2, em processo de construção de sua autonomia"],
+      [/participa de momentos de atividades/gi, "participa, com o auxílio e a mediação da professora, de momentos de atividades"],
+      [/explora atividades/gi, "vivencia, com o auxílio e a mediação da professora, atividades"],
+      [/participa de (atividades|propostas)/gi, "participa, com o auxílio e a mediação da professora, de $1"],
+      [/participa das (atividades|propostas)/gi, "participa, com o auxílio e a mediação da professora, das $1"],
+      [/participando de (atividades|propostas)/gi, "participando, com o auxílio e a mediação da professora, de $1"],
+      [/(participando d[ae] [^,;]*? e) de atividades que/gi, "$1 de atividades, com o auxílio e a mediação da professora, que"],
+      [/realiza (as )?(atividades|propostas)/gi, "realiza, com o auxílio e a mediação da professora, as $2"],
+      [/faz (as )?(atividades|propostas)/gi, "realiza, com o auxílio e a mediação da professora, as $2"]]},
+  "participa": {stems: /participa|participacao|participando/, trocas: [
+    [/ampliou sua participa[çc][aã]o/gi, "encontra-se em processo de ampliação de sua participação, necessitando de mediação"],
+    [/participa de (brincadeiras|propostas|atividades)/gi, "encontra-se em processo de participação nas $1, necessitando de mediação e de mais vivências"],
+    [/participa das (brincadeiras|propostas|atividades)/gi, "encontra-se em processo de participação nas $1, necessitando de mediação e de mais vivências"],
+    [/participando de (brincadeiras|propostas|atividades)/gi, "encontrando-se em processo de participação nas $1, necessitando de mediação e de mais vivências"]]},
+  "cores": {stems: /\bcores\b|\bcor\b/, trocas: [
+    [/reconhece e nomeia cores/gi, "encontra-se em processo de reconhecimento das cores, com a mediação da professora"],
+    [/nomeia as cores/gi, "encontra-se em processo de nomeação das cores, com a mediação da professora"],
+    [/identifica as cores/gi, "encontra-se em processo de identificação das cores, com a mediação da professora"],
+    [/reconhece as cores/gi, "encontra-se em processo de reconhecimento das cores, com a mediação da professora"],
+    [/avan[çc]ou na percep[çc][aã]o de cores/gi, "encontra-se em processo de percepção de cores"],
+    [/percep[çc][aã]o de cores/gi, "processo de percepção de cores"]]},
+  "conta": {stems: /contagem|contagens|\bconta\b|numeros|numerais|quantidades|agrupamentos/,
+    excecoes: /faz de conta|conta historias|conta e cria narrativas|contar historias/, trocas: [
+    [/acompanhou contagens orais/gi, "vem sendo incentivado(a) a acompanhar contagens orais, em processo de aprendizagem das situações de contagem"],
+    [/organiza agrupamentos/gi, "encontra-se em processo de organização de agrupamentos, com a mediação da professora"],
+    [/tem contato com n[úu]meros/gi, "vem tendo contato com números, em processo de aprendizagem das situações de contagem"],
+    [/reconhecendo e nomeando n[úu]meros/gi, "em processo de reconhecimento e nomeação de números, com a mediação da professora"],
+    [/participa de (jogos|atividades) de contagem/gi, "encontra-se em processo de aprendizagem nas situações de contagem, necessitando de mediação"],
+    [/compara quantidades/gi, "encontra-se em processo de comparação de quantidades, com a mediação da professora"],
+    [/registra n[úu]meros/gi, "encontra-se em processo de registro de números, com a mediação da professora"]]},
+  "tesoura": {stems: /tesoura|recort/, trocas: [
+    [/explorando a tesoura/gi, "vivenciando propostas com a tesoura com acompanhamento e mediação"],
+    [/utiliza a tesoura/gi, "vivencia propostas com a tesoura com acompanhamento e mediação"],
+    [/explora a tesoura/gi, "vivencia propostas com a tesoura com acompanhamento e mediação"],
+    [/recortar/gi, "vivenciar propostas de recorte com mediação"],
+    [/recorta\b/gi, "encontra-se em processo de aprendizagem do recorte, com acompanhamento e mediação"]]},
+  "colagem": {stems: /colag|\bcola\b|\bcolando\b/, trocas: [
+    [/participa de propostas de colagem/gi, "encontra-se em processo de participação nas propostas de colagem, necessitando de mediação"],
+    [/colagens/gi, "vivências de colagem com mediação"],
+    [/cola (figuras|materiais|papel|papeis)/gi, "encontra-se em processo de aprendizagem da colagem de $1, com mediação"]]},
+  "pinta": {stems: /pint/, trocas: [
+    [/ao pintar/gi, "ao vivenciar propostas de pintura com mediação"],
+    [/desenha, pinta,/gi, "desenha e vivencia propostas de pintura com mediação,"],
+    [/pinturas/gi, "vivências de pintura com mediação"],
+    [/\bpinta\b/gi, "vivencia propostas de pintura com mediação"]]},
+  "combinados": {stems: /combinados|aguardando sua vez|espera sua vez|aguarda sua vez|respeitando a vez|vez do colega/, trocas: [
+    [/consegue escutar atentamente[^.]*aguardando sua vez de participar/gi, "encontra-se em processo de aprendizagem quanto à escuta atenta e a aguardar sua vez de participar, necessitando de mediação"],
+    [/aguardando sua vez/gi, "encontrando-se em processo de aprendizagem quanto a aguardar sua vez"],
+    [/respeitando a vez do colega/gi, "em processo de aprendizagem quanto a respeitar a vez do colega"],
+    [/espera (a|sua) vez/gi, "encontra-se em processo de aprendizagem quanto a aguardar sua vez, necessitando de mediação"],
+    [/aguarda (a|sua) vez/gi, "encontra-se em processo de aprendizagem quanto a aguardar sua vez, necessitando de mediação"],
+    [/participa da constru[çc][aã]o e do cumprimento dos combinados/gi, "encontra-se em processo de aprendizagem dos combinados de convivência, necessitando de mediação"],
+    [/respeita (os )?combinados/gi, "encontra-se em processo de aprendizagem dos combinados de convivência, necessitando de mediação"]]},
+  "organiza": {stems: /organiza|organizacao|guarda|classifica|agrupa/, trocas: [
+    [/participa da organiza[çc][aã]o d(os|as|o|a) (brinquedos|materiais|espa[çc]os|objetos)/gi, "encontra-se em processo de aprendizagem quanto à organização de $2, necessitando de mediação"],
+    [/classifica e organiza materiais/gi, "encontra-se em processo de classificação e organização de materiais, necessitando de mediação"],
+    [/organiza materiais/gi, "encontra-se em processo de organização de materiais, necessitando de mediação"],
+    [/guarda (os |as )?(brinquedos|materiais|objetos)/gi, "encontra-se em processo de aprendizagem quanto a guardar $2, necessitando de mediação"]]},
+  "banheiro": {stems: /banheiro|esfincteres|fralda/, trocas: [
+    [/(usa|utiliza) o banheiro/gi, "encontra-se em processo de aprendizagem quanto ao uso do banheiro, com a mediação da professora"],
+    [/controle dos esf[íi]ncteres/gi, "processo de controle dos esfíncteres, com acolhimento e mediação"]]},
+  "come-autonomia": {stems: /aliment|utensilios|colher|\bcopo\b/, trocas: [
+    [/alimentar-se com independ[êe]ncia/gi, "encontra-se em processo de construção de sua autonomia na alimentação, com a mediação da professora"],
+    [/servir-se e alimentar-se/gi, "encontra-se em processo de construção de sua autonomia ao servir-se e alimentar-se, com a mediação da professora"],
+    [/utilizando utens[íi]lios/gi, "encontrando-se em processo de construção de sua autonomia no uso dos utensílios, com a mediação da professora"],
+    [/come sozinh[oa]/gi, "encontra-se em processo de construção de sua autonomia na alimentação, com a mediação da professora"]]},
+  "come-aceitacao": {stems: /aceita[^.]*alimentos|experimenta[^.]*alimentos|\bcome\b|alimenta-se bem/, trocas: [
+    [/aceita os alimentos/gi, "encontra-se em processo de aceitação dos alimentos oferecidos, necessitando de incentivo e mediação"],
+    [/experimenta (os |novos )?alimentos/gi, "vem sendo incentivado(a) a experimentar os alimentos oferecidos, respeitando-se seu ritmo"],
+    [/come (bem|tudo|de tudo)/gi, "encontra-se em processo de ampliação de sua aceitação alimentar, necessitando de incentivo e mediação"]]},
+  "brinca-sozinha": {stems: /brinca com|brincadeiras coletivas|interage com|participa de brincadeiras/, trocas: [
+    [/participa de brincadeiras coletivas/gi, "encontra-se em processo de ampliação de sua participação nas brincadeiras com os colegas, necessitando de mediação"],
+    [/interage com (os |as )?(colegas|crian[çc]as|amigos)/gi, "encontra-se em processo de ampliação de sua interação com os colegas, necessitando de mediação"],
+    [/brinca com (os |as )?(colegas|crian[çc]as|amigos)/gi, "encontra-se em processo de ampliação de sua participação nas brincadeiras com os colegas, necessitando de mediação"]]},
+  "sociabilidade": {stems: /interage|sociavel|faz amigos|relaciona/, trocas: [
+    [/interage com facilidade/gi, "encontra-se em processo de ampliação de sua interação com colegas e adultos, necessitando de acolhimento e mediação"],
+    [/interage com (os |as )?(colegas|crian[çc]as|amigos|adultos)/gi, "encontra-se em processo de ampliação de sua interação com os colegas, necessitando de acolhimento e mediação"],
+    [/faz amigos/gi, "encontra-se em processo de construção de vínculos com os colegas, necessitando de acolhimento e mediação"]]},
+  "adaptacao": {stems: /gosta da escola|vem feliz|chega feliz|entra feliz|adaptad/, trocas: [
+    [/gosta (da escola|de vir)/gi, "encontra-se em processo de adaptação e de construção do sentimento de pertencimento ao grupo, necessitando de acolhimento"],
+    [/adaptou-se/gi, "encontra-se em processo de adaptação ao ambiente escolar, necessitando de acolhimento"]]},
+  "autonomia": {stems: /autonomia|independencia|sozinh/, trocas: [
+    [/demonstra autonomia/gi, "encontra-se em processo de construção de sua autonomia, necessitando de apoio e mediação"],
+    [/com independ[êe]ncia/gi, "em processo de construção de sua autonomia, com a mediação da professora"],
+    [/com autonomia/gi, "em processo de construção de sua autonomia, com a mediação da professora"]]},
+  "higiene": {stems: /higiene|lava as maos|escova os dentes/, trocas: [
+    [/participa dos cuidados de higiene/gi, "encontra-se em processo de aprendizagem dos cuidados de higiene, necessitando de mediação"],
+    [/lava (as )?m[aã]os/gi, "encontra-se em processo de aprendizagem quanto a lavar as mãos, necessitando de mediação"],
+    [/escova (os )?dentes/gi, "encontra-se em processo de aprendizagem quanto a escovar os dentes, necessitando de mediação"]]},
+  "vestuario": {stems: /vestuario|vestir|sapato|roupa/, trocas: [
+    [/vestir-se/gi, "encontra-se em processo de construção de sua autonomia no vestuário, necessitando de apoio"],
+    [/(tira|coloca) (o )?sapato/gi, "encontra-se em processo de aprendizagem quanto a tirar e colocar o sapato, necessitando de apoio"]]},
+  "pinca": {stems: /lapis|pinca|motora fina|instrumentos graficos/, trocas: [
+    [/segura (o )?l[áa]pis/gi, "encontra-se em processo de aperfeiçoamento dos movimentos das mãos ao segurar o lápis, necessitando de mediação"],
+    [/aperfei[çc]oa suas habilidades manuais/gi, "encontra-se em processo de aperfeiçoamento de suas habilidades manuais, necessitando de mediação"]]},
+  "desenha": {stems: /desenh|rabisc|marcas graficas|garatuja/, trocas: [
+    [/criando desenhos/gi, "vivenciando propostas de desenho com mediação"],
+    [/produz marcas gr[áa]ficas/gi, "encontra-se em processo de produção de marcas gráficas, necessitando de mediação"],
+    [/\bdesenha\b/gi, "vivencia propostas de desenho com mediação"]]},
+  "historia": {stems: /historia|livros|leitura/, trocas: [
+    [/ouve hist[óo]rias e as reconta/gi, "encontra-se em processo de escuta e reconto de histórias, necessitando de mediação"],
+    [/compreende hist[óo]rias/gi, "encontra-se em processo de compreensão das histórias escutadas, necessitando de mediação"],
+    [/explora livros/gi, "vivencia propostas com livros e materiais impressos com a mediação da professora"]]},
+  "vocabulario": {stems: /vocabulario|nomeia|palavras/, trocas: [
+    [/ampliando seu vocabul[áa]rio/gi, "em processo de ampliação de seu vocabulário, com a mediação da professora"],
+    [/nomeia (objetos|pessoas)/gi, "encontra-se em processo de nomeação de $1 do cotidiano, necessitando de mediação"]]},
+  "formas": {stems: /formas geometricas|\bformas\b|circulo|quadrado|triangulo/, trocas: [
+    [/identifica formas geom[ée]tricas/gi, "encontra-se em processo de identificação das formas geométricas, necessitando de mediação"],
+    [/reconhece (as )?formas/gi, "encontra-se em processo de reconhecimento das formas, necessitando de mediação"]]},
+  "encaixe": {stems: /encaixe|quebra-cabeca|blocos|construcao/, trocas: [
+    [/envolve-se em jogos de encaixe/gi, "encontra-se em processo de envolvimento em jogos de encaixe e construção, necessitando de mediação"],
+    [/jogos de encaixe/gi, "vivências de encaixe com mediação"]]},
+  "fazdeconta": {stems: /faz de conta|casinha|fantasia|imaginacao|imagina/, trocas: [
+    [/participa de brincadeiras de faz de conta/gi, "encontra-se em processo de envolvimento nas brincadeiras de faz de conta, necessitando de mediação"],
+    [/brincadeiras de faz de conta/gi, "vivências de faz de conta com mediação"]]},
+  "ajuda": {stems: /oferece ajuda|ajuda (os|as) colegas|solicita e oferece ajuda/, trocas: [
+    [/solicita e oferece ajuda/gi, "solicita ajuda e encontra-se em processo de aprendizagem quanto a oferecer ajuda aos colegas, necessitando de mediação"],
+    [/oferece ajuda/gi, "encontra-se em processo de aprendizagem quanto a oferecer ajuda aos colegas, necessitando de mediação"]]},
+  "iniciativa": {stems: /lider|propoe brincadeiras|inicia as brincadeiras|organiza a brincadeira/},
+  "desculpas": {stems: /desculpas|machuca/},
+  "conflito": {stems: /resolve[^.]*conflitos|convive|respeito/, trocas: [
+    [/convive com (os colegas )?de forma respeitosa/gi, "encontra-se em processo de construção de formas respeitosas de convivência, necessitando de mediação"],
+    [/resolve (os )?conflitos/gi, "encontra-se em processo de aprendizagem quanto à resolução de conflitos, necessitando de mediação dos adultos"]]},
+  "medo": {stems: /confiante|confianca|seguranca|sem medo/, trocas: [
+    [/com confian[çc]a e seguran[çc]a/gi, "em processo de construção de confiança e segurança, necessitando de acolhimento e mediação"],
+    [/demonstra confian[çc]a/gi, "encontra-se em processo de construção de sua confiança, necessitando de acolhimento e mediação"]]},
+  "agitacao": {stems: /tranquil|calm|seren/, trocas: [
+    [/com tranquilidade/gi, "em processo de construção de um ritmo mais tranquilo nas vivências, necessitando de mediação"],
+    [/ritmo sereno/gi, "processo de construção de um ritmo mais sereno nas vivências, com mediação"]]},
+  "sensibilidade": {stems: /aceita[^.]*orientacoes|acolhe as orientacoes/, trocas: [
+    [/aceita as orienta[çc][oõ]es/gi, "encontra-se em processo de acolhimento das orientações dos adultos, necessitando de escuta e mediação"],
+    [/acolhe as orienta[çc][oõ]es/gi, "encontra-se em processo de acolhimento das orientações dos adultos, necessitando de escuta e mediação"]]}
+};
+
+var PALAVRAS_GENERICAS = {ainda:1,muito:1,muita:1,pouco:1,pouca:1,quando:1,onde:1,como:1,mais:1,menos:1,sempre:1,nunca:1,tambem:1,apenas:1,somente:1,cada:1,suas:1,seus:1,dela:1,dele:1,isso:1,esse:1,essa:1,este:1,esta:1,pelo:1,pela:1,pelos:1,pelas:1,para:1,outro:1,outra:1,outros:1,outras:1,fica:1,ficar:1,ficou:1,primeiros:1,primeira:1,geral:1,turma:1,professora:1,professor:1,adultos:1,criancas:1,colegas:1,escola:1,grupo:1,cotidiano:1,vivencias:1,propostas:1,atividades:1,brincadeiras:1,materiais:1,objetos:1,diferentes:1,diversas:1,algumas:1,alguns:1,proprio:1,propria:1,mesmo:1,mesma:1,forma:1,demonstra:1,apresenta:1,participa:1,participando:1,realiza:1,realizando:1,utiliza:1,utilizando:1,vivencia:1,vivenciando:1,explora:1,explorando:1,amplia:1,ampliando:1,desenvolve:1,desenvolvendo:1,constroi:1,construindo:1,percebe:1,percebendo:1,expressa:1,expressando:1,compreende:1,entende:1,conhece:1,sabe:1,quer:1,pode:1,consegue:1,bem:1,mal:1,ja:1,so:1,sem:1,com:1,que:1,nao:1,dos:1,das:1,uma:1,uns:1,umas:1};
+function stemsDerivados(topic){
+  var fonte = TOPICOS_INVERTIDOS[topic[1]] ? (topic[3] ? topic[3].source : "")
+                                            : topic[2].source;
+  var palavras = fonte.match(/[a-z]{4,}/g) || [], vistos = {}, stems = [];
+  palavras.forEach(function(p){
+    if(PALAVRAS_GENERICAS[p] || vistos[p]) return;
+    vistos[p] = true; stems.push(p);
+  });
+  if(!stems.length) return null;
+  return new RegExp("\\b(" + stems.slice(0, 8).join("|") + ")");
+}
+function montarNegacao(escolha, nome, genero){
+  var rec = escolha.generico ? {} : (RECONCILIA[escolha.chave] || {});
+  return {
+    chave: escolha.chave, campo: escolha.campo, modo: escolha.modo,
+    frase: fill(escolha.frase, nome, genero),
+    stems: escolha.stems || rec.stems ||
+           (escolha.topic ? stemsDerivados(escolha.topic) : null),
+    verbosExtra: escolha.verbosExtra || null,
+    excecoes: rec.excecoes || null,
+    trocas: rec.trocas || null,
+    trocasNegacao: rec.trocasNegacao || null,
+    trocasAuxilio: rec.trocasAuxilio || null
+  };
+}
+function afirmaHabilidade(sentNorm, neg, ignorarMarcadores){
+  if(!neg.stems || !neg.stems.test(sentNorm)) return false;
+  if(neg.excecoes && neg.excecoes.test(sentNorm)) return false;
+  if(!ignorarMarcadores && RE_PROCESSO.test(sentNorm)) return false;
+  return RE_AFIRMATIVO.test(sentNorm) ||
+         (neg.verbosExtra ? neg.verbosExtra.test(sentNorm) : false);
+}
+function criarReconciliador(negacoes){
+  var usadas = {};
+  return function(texto, ehCelula){
+    if(!negacoes || !negacoes.length || !texto) return texto;
+    var protegido = texto.replace(/\betc\./gi, "etc\u0001")
+      .replace(/\b(prof|dra|dr|sr|sra)\./gi, "$1\u0001");
+    var sentencas = protegido.match(/[^.!?]+(?:[.!?]+|$)\s*/g) || [protegido];
+    var out = [];
+    sentencas.forEach(function(sent){
+      var atual = sent;
+      var marcadorOriginal = RE_PROCESSO.test(norm(sent));
+      var mudouAlgum = false;
+      for(var i = 0; i < negacoes.length; i++){
+        var neg = negacoes[i];
+        var sentNorm = norm(atual);
+        if(!neg.stems || !neg.stems.test(sentNorm)) continue;
+        if(neg.excecoes && neg.excecoes.test(sentNorm)) continue;
+        var trocas = (neg.modo === "negacao" && neg.trocasNegacao) ? neg.trocasNegacao
+                   : (neg.modo === "auxilio" && neg.trocasAuxilio) ? neg.trocasAuxilio
+                   : neg.trocas;
+        var mudou = false;
+        (trocas || []).forEach(function(tr){
+          var antes = atual;
+          atual = atual.replace(tr[0], function(){
+            var args = arguments, rep = tr[1];
+            if(typeof rep === "function") rep = rep.apply(null, args);
+            rep = rep.replace(/\$(\d)/g, function(_, n){ return args[+n] || ""; });
+            if(/^[A-ZÀ-Ú]/.test(args[0]) && /^[a-zà-ú]/.test(rep))
+              rep = rep.charAt(0).toUpperCase() + rep.slice(1);
+            return rep;
+          });
+          if(atual !== antes) mudou = true;
+        });
+        if(mudou){ mudouAlgum = true; continue; }
+        if(afirmaHabilidade(norm(atual), neg, mudouAlgum && !marcadorOriginal)){
+          if(!usadas[neg.chave]){
+            usadas[neg.chave] = true;
+            atual = neg.frase + " ";
+          } else {
+            atual = ehCelula
+              ? "Em processo de construção, com a mediação da professora e novas vivências. "
+              : "";
+          }
+          break;
+        }
+      }
+      out.push(atual);
+    });
+    return out.join("").replace(/\u0001/g, ".").replace(/\s+/g, " ").trim();
+  };
+}
+
+/* ---------- negação genérica: nenhum "não" é descartado ----------
+   Se a descrição nega uma ação que nenhum tema conhecido cobre
+   ("não amarra o cadarço", "não faz", "tem dificuldade para..."),
+   a negação é registrada de forma fiel e pedagógica no campo da
+   BNCC mais próximo, em vez de ignorada ou invertida. */
+var INFINITIVOS = {faz:"fazer",diz:"dizer",vai:"ir",vem:"vir",tem:"ter",sabe:"saber",consegue:"conseguir",quer:"querer",pode:"poder",poe:"pôr",da:"dar",ve:"ver",le:"ler",e:"ser",esta:"estar",sao:"ser",gosta:"gostar",adora:"adorar",ama:"amar",prefere:"preferir",reconhece:"reconhecer",identifica:"identificar",compreende:"compreender",entende:"entender",atende:"atender",responde:"responder",espera:"esperar",aguarda:"aguardar",guarda:"guardar",usa:"usar",utiliza:"utilizar",come:"comer",bebe:"beber",fala:"falar",brinca:"brincar",participa:"participar",realiza:"realizar",pinta:"pintar",cola:"colar",conta:"contar",escreve:"escrever",recorta:"recortar",amarra:"amarrar",segura:"segurar",monta:"montar",encaixa:"encaixar",organiza:"organizar",classifica:"classificar",agrupa:"agrupar",nomeia:"nomear",percebe:"perceber",demonstra:"demonstrar",apresenta:"apresentar",escuta:"escutar",ouve:"ouvir",imita:"imitar",pergunta:"perguntar",cria:"criar",inventa:"inventar",compara:"comparar",desenha:"desenhar",canta:"cantar",danca:"dançar",corre:"correr",pula:"pular",salta:"saltar",sobe:"subir",desce:"descer",anda:"andar",caminha:"caminhar",engatinha:"engatinhar",lava:"lavar",escova:"escovar",veste:"vestir",dorme:"dormir",chuta:"chutar",rasga:"rasgar",amassa:"amassar",enrola:"enrolar",modela:"modelar",lembra:"lembrar",recorda:"recordar",pronuncia:"pronunciar",articula:"articular",interage:"interagir",compartilha:"compartilhar",divide:"dividir",empresta:"emprestar",ajuda:"ajudar",cuida:"cuidar",expressa:"expressar",comunica:"comunicar",explora:"explorar",vivencia:"vivenciar",mantem:"manter",presta:"prestar",segue:"seguir",respeita:"respeitar",obedece:"obedecer",aceita:"aceitar",experimenta:"experimentar",abotoa:"abotoar",fecha:"fechar",abre:"abrir",conhece:"conhecer",resmunga:"resmungar",chora:"chorar",grita:"gritar",morde:"morder",bate:"bater",empurra:"empurrar"};
+function infinitivo(v){
+  if(INFINITIVOS[v]) return INFINITIVOS[v];
+  if(/(ar|er|ir)$/.test(v)) return v;
+  if(/ou$/.test(v)) return v.slice(0, -2) + "ar";
+  if(/a$/.test(v)) return v.slice(0, -1) + "ar";
+  if(/e$/.test(v)) return v.slice(0, -1) + "er";
+  if(/i$/.test(v)) return v.slice(0, -1) + "ir";
+  return v;
+}
+var CAMPOS_CHAVE = [
+  [0, /colegas|amigos|compartilh|partilh|convivencia|combinados|interage|social|brinca com|desculpas|conflito|ajuda os colegas|vez do colega/],
+  [1, /corre|pula|salta|sobe|desce|parque|escorregador|balanco|engatinha|\banda\b|caminha|equilibrio|\bcome\b|comer|aliment|colher|copo|higiene|maos|dentes|banheiro|fralda|vest|sapato|roupa|cadarco|tesoura|recort|pinca|lapis|segura|bola|chuta|dorme|sono|corpo|movimento|motora|rasga|amassa|amarra|abotoa/],
+  [2, /pinta|pintura|desenha|desenho|rabisca|\bcores\b|massinha|argila|modela|musica|canta|danca|instrumento|tambor|chocalho|colagem|\bcola\b|criativ|\barte\b|tinta/],
+  [3, /fala|linguagem|letra|\bnome\b|escrita|escreve|leitura|livro|historia|pergunta|compreende|entende|atende|responde|escuta|atencao|concentra|memoria|lembra|vocabulario|palavras|frases|conversa|imita|faz de conta|imaginacao|atividade|atividades|proposta|propostas|tarefa/],
+  [4, /conta|contagem|numeros|numerais|quantidades|tamanhos|maior|menor|compara|posicoes|dentro|fora|natureza|plantas|insetos|jardim|horta|agua|areia|mistura|organiza|guarda|classifica|agrupa|rotina|calendario|encaixe|quebra-cabeca|monta|blocos|pecas|animais|formas/]
+];
+function campoDaAcao(textoNorm){
+  var melhor = 3, melhorNota = 0;
+  CAMPOS_CHAVE.forEach(function(par){
+    var nota = (textoNorm.match(new RegExp(par[1].source, "g")) || []).length;
+    if(nota > melhorNota){ melhorNota = nota; melhor = par[0]; }
+  });
+  return melhor;
+}
+function limparResto(resto){
+  if(!resto) return "";
+  var r = resto.replace(/\s+/g, " ").trim()
+    .replace(/\s+(mesmo|quando|porque|pois|mas|somente|apenas)\b.*$/i, "")
+    .replace(/\s+ainda\s*$/i, "")
+    .replace(/\bsozinh[oa]\b/gi, "com autonomia")
+    .replace(/^(ele|ela)\s+/i, "")
+    .replace(/[.!?;:,]+$/g, "").trim();
+  return r;
+}
+function fraseGenerica(acao){
+  var prep = "quanto a ";
+  if(/^a\s/i.test(acao)){ prep = "quanto à "; acao = acao.slice(2); }
+  else if(/^o\s/i.test(acao)){ prep = "quanto ao "; acao = acao.slice(2); }
+  else if(/^as\s/i.test(acao)){ prep = "quanto às "; acao = acao.slice(3); }
+  else if(/^os\s/i.test(acao)){ prep = "quanto aos "; acao = acao.slice(3); }
+  return "{N} encontra-se em processo de construção " + prep + acao +
+    ", necessitando da mediação da professora e de mais vivências, respeitando seu ritmo e suas potencialidades.";
+}
+var RE_MARCADOR_NEGACAO = /\b(nao|nunca|jamais|nem)\b|\bdificuldade (em|para|com|na|no)\b|\btem dificuldade\b|\bevita\b|\bevitou\b|\brecusa\b|\brecusou\b|\braramente\b|\bdificilmente\b|\bprecisa (de|da|do) (ajuda|auxilio|apoio|mediacao)\b|\bso (faz|consegue|realiza)\b[^.]*\bcom (ajuda|auxilio)\b|\bsem conseguir\b|\bcom (o )?(auxilio|ajuda|apoio) d[aeo] (professora|professor|adultos?)\b|\bpouco\b|\bpouca\b/;
+function negacoesGenericas(t, tOrig, escolhidos, matches){
+  var clausulas = [], ini = 0, i, ch;
+  for(i = 0; i < t.length; i++){
+    ch = t.charAt(i);
+    if(".!?;,\n".indexOf(ch) >= 0){
+      clausulas.push({ini: ini, fim: i}); ini = i + 1;
+    }
+  }
+  clausulas.push({ini: ini, fim: t.length});
+  /* "mas" e "e" também separam o escopo da negação */
+  var finais = [];
+  clausulas.forEach(function(c){
+    var texto = t.slice(c.ini, c.fim), base = c.ini, m;
+    var re = /\s+(mas|porem|contudo|e)\s+/g, ultimo = 0;
+    while((m = re.exec(texto)) !== null){
+      finais.push({ini: base + ultimo, fim: base + m.index});
+      ultimo = m.index + m[0].length;
+    }
+    finais.push({ini: base + ultimo, fim: c.fim});
+  });
+  var contador = 0;
+  finais.forEach(function(c){
+    var clausula = t.slice(c.ini, c.fim);
+    var clausulaOrig = tOrig.slice(c.ini, c.fim);
+    var semExcecao = clausula.replace(
+      /\b(nao|nunca) (tem|apresenta|demonstra) dificuldade\b/g, " ")
+      .replace(/\bsem dificuldade\b/g, " ");
+    if(!RE_MARCADOR_NEGACAO.test(semExcecao)) return;
+    /* já registrado por um tema em processo nesta cláusula? */
+    var registrado = matches.some(function(mt){
+      return mt.processo && mt.pos >= c.ini && mt.pos < c.fim;
+    });
+    if(registrado) return;
+    /* tema positivo dentro de cláusula negada: vira processo, nunca o contrário */
+    var virou = false;
+    matches.forEach(function(mt){
+      if(mt.processo || mt.pos < c.ini || mt.pos >= c.fim) return;
+      var antes = clausula.slice(0, mt.pos - c.ini);
+      if(!RE_MARCADOR_NEGACAO.test(antes)) return;
+      var atual = escolhidos[mt.chave];
+      if(atual && atual.pos === mt.pos && !atual.processo){
+        escolhidos[mt.chave] = {chave: mt.chave, campo: mt.campo, pos: mt.pos,
+          frase: fraseProcesso(mt.topic), processo: true,
+          modo: modoDaClausula(clausula), topic: mt.topic};
+        virou = true;
+      }
+    });
+    if(virou) return;
+    /* extrai a ação negada e registra de forma fiel */
+    var acao = "", verbo = "", resto = "", m2;
+    var padroes = [
+      {re: /\bdificuldade (?:em|para|com|na|no)\s+(.+)$/, tipo: "direto"},
+      {re: /\bprecisa (?:de|da|do) (?:ajuda|auxilio|apoio|mediacao)(?: d[aeo] (?:professora|professor|adultos?))?\s+para\s+(.+)$/, tipo: "direto"},
+      {re: /\bso (?:faz|consegue|realiza)(?:\s+\w+)?\s+com (?:ajuda|auxilio)(?:\s+para\s+(.+))?$/, tipo: "direto"},
+      {re: /\b(?:nao|nunca|jamais|nem)\s+(?:ainda\s+)?(?:consegue|sabe|quer|pode)\s+([a-z]+)(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\b(?:nao|nunca|jamais|nem)\s+(?:ainda\s+)?([a-z]+)(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\b(?:evita|evitou|recusa|recusou)\s+(?:a\s+|o\s+)?([a-z]+)(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\braramente\s+([a-z]+)(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\bsem conseguir\s+([a-z]+)(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\b([a-z]+)\s+pouco\b(?:\s+(.+))?$/, tipo: "verbo"},
+      {re: /\b(?:nao|nunca) (?:consegue|sabe|quer|pode)\s*$/, tipo: "atividades"},
+      {re: /\bcom (?:o )?(?:auxilio|ajuda|apoio) d[aeo] (?:professora|professor|adultos?)\b/, tipo: "atividades"},
+      {re: /\bprecisa (?:de|da|do) (?:ajuda|auxilio|apoio|mediacao)\b/, tipo: "atividades"}
+    ];
+    for(var pi = 0; pi < padroes.length; pi++){
+      m2 = clausula.match(padroes[pi].re);
+      if(!m2) continue;
+      if(padroes[pi].tipo === "atividades"){
+        acao = "realizar as atividades propostas com autonomia";
+        verbo = "realiza"; resto = "as atividades propostas";
+      } else if(padroes[pi].tipo === "direto"){
+        var direto = limparResto(clausulaOrig.slice(clausula.indexOf(m2[1])));
+        if(!direto) continue;
+        var primeira = norm(direto).split(/\s+/)[0];
+        if(INFINITIVOS[primeira] && !/(ar|er|ir)$/.test(primeira)){
+          verbo = primeira;
+          resto = limparResto(direto.split(/\s+/).slice(1).join(" "));
+          acao = infinitivo(verbo) + (resto ? " " + resto : "");
+        } else {
+          acao = direto; verbo = primeira; resto = direto;
+        }
+      } else {
+        verbo = m2[1];
+        resto = m2[2] ? limparResto(clausulaOrig.slice(clausula.indexOf(m2[2]))) : "";
+        if(/^(gosta|adora|ama|prefere)$/.test(verbo)){
+          acao = "demonstrar interesse " +
+            (resto.replace(/^de\s+/i, "por ") || "pelas vivências propostas");
+        } else if(verbo === "quer" && resto){
+          acao = resto;
+        } else {
+          acao = infinitivo(verbo) + (resto ? " " + resto : "");
+        }
+      }
+      break;
+    }
+    if(!acao || acao.length < 3){
+      acao = "realizar as atividades propostas com autonomia";
+      verbo = "realiza"; resto = "as atividades propostas";
+    }
+    if(/^(compreender|entender)$/.test(acao)){
+      /* sem objeto, refere-se ao que acabou de ser descrito (ex.: a letra
+         do nome): se outro tema do mesmo campo já registrou em processo,
+         não duplicar nem inventar um objeto novo */
+      if(matches.some(function(mt){ return mt.processo && mt.campo === 3; })) return;
+      acao = "compreender as propostas e orientações apresentadas";
+    }
+    if(/^(conseguir|saber|querer|poder)$/.test(acao))
+      acao = "realizar as atividades propostas com autonomia";
+    var campo = campoDaAcao(clausula + " " + norm(acao));
+    var palavrasResto = norm(resto || acao).split(/\s+/).filter(function(p){
+      return p.length >= 4 && !PALAVRAS_GENERICAS[p];
+    });
+    var stems = palavrasResto.length
+      ? new RegExp("\\b(" + palavrasResto.slice(0, 4).map(function(p){
+          return p.slice(0, 6);
+        }).join("|") + ")")
+      : new RegExp("\\b" + infinitivo(verbo).slice(0, 6));
+    contador++;
+    escolhidos["generico-" + contador] = {
+      chave: "generico-" + contador, campo: campo, pos: c.ini,
+      frase: fraseGenerica(acao), processo: true, generico: true,
+      modo: modoDaClausula(clausula), stems: stems,
+      verbosExtra: new RegExp("\\b" + verbo.slice(0, 6))
+    };
+  });
+}
+
 function insertedSentences(desc, nome, genero){
   var t = " " + norm(desc) + " ";
-  var escolhidos = {}; /* tema -> {campo, pos, frase} — a última menção vence */
+  var tOrig = " " + (desc || "") + " ";
+  var escolhidos = {}; /* tema -> escolha; a última menção vence */
+  var matches = [];
   TOPICS.forEach(function(topic){
     [[topic[2], topic[4], topic[5]], [topic[3], topic[5], topic[4]]].forEach(function(par){
       if(!par[0]) return;
@@ -636,15 +1152,27 @@ function insertedSentences(desc, nome, genero){
         if(topic[1] === "agitacao" && /\bsono\s*$/.test(trechoAntes(t, m.index))) continue;
         var negado = negadoAntes(t, m.index, m[0]) || negadoDepois(t, m.index + m[0].length);
         var frase = negado ? par[2] : par[1];
+        var processo = frase === fraseProcesso(topic);
+        var clausula = clausulaEm(t, m.index);
+        matches.push({chave: topic[1], campo: topic[0], pos: m.index,
+                      processo: processo, topic: topic});
         var atual = escolhidos[topic[1]];
         /* em empate de posição, a frase em processo (mais específica) vence */
         if(!atual || m.index > atual.pos ||
-           (m.index === atual.pos && frase === topic[5] && atual.frase !== topic[5])){
-          escolhidos[topic[1]] = {campo: topic[0], pos: m.index, frase: frase};
+           (m.index === atual.pos && processo && !atual.processo)){
+          escolhidos[topic[1]] = {chave: topic[1], campo: topic[0], pos: m.index,
+            frase: frase, processo: processo,
+            modo: (atual && atual.processo && processo && atual.modo === "negacao")
+              ? "negacao" : modoDaClausula(clausula.texto), topic: topic};
         }
       }
     });
   });
+  /* fala de difícil compreensão substitui a frase genérica de fala */
+  if(escolhidos["fala-compreensao"] && escolhidos["fala-compreensao"].processo)
+    delete escolhidos["fala"];
+  /* nenhum "não" é descartado: o que nenhum tema cobre entra aqui */
+  negacoesGenericas(t, tOrig, escolhidos, matches);
   /* Interesses citados são reescritos em linguagem pedagógica da BNCC,
      sem copiar a descrição informal da professora. Interesse negado
      ("não gosta de...") nunca vira interesse afirmado: quem registra é
@@ -670,20 +1198,31 @@ function insertedSentences(desc, nome, genero){
     INTERESSES.forEach(function(it){
       if(escolhidos[it[1]]) return;
       var m = trecho.match(it[2]);
-      if(m) escolhidos[it[1]] = {campo: it[0], pos: t.indexOf(trecho) + m.index, frase: it[3]};
+      if(m) escolhidos[it[1]] = {chave: it[1], campo: it[0],
+        pos: t.indexOf(trecho) + m.index, frase: it[3], processo: false, modo: "auxilio"};
     });
   });
+  var entradas = Object.keys(escolhidos).map(function(k){ return escolhidos[k]; });
   var per = [[], [], [], [], []], usadas = {};
-  Object.keys(escolhidos)
-    .map(function(k){ return escolhidos[k]; })
-    .sort(function(a, b){ return a.pos - b.pos; })
-    .forEach(function(escolha){
-      if(per[escolha.campo].length >= 3) return;
+  [0, 1, 2, 3, 4].forEach(function(campo){
+    var doCampo = entradas.filter(function(e){ return e.campo === campo; });
+    /* frases em processo têm prioridade: nenhuma negação some pelo limite */
+    var selecionadas = doCampo.filter(function(e){ return e.processo; })
+      .concat(doCampo.filter(function(e){ return !e.processo; }))
+      .slice(0, 5)
+      .sort(function(a, b){ return a.pos - b.pos; });
+    selecionadas.forEach(function(escolha){
       var frase = fill(escolha.frase, nome, genero);
       if(usadas[frase]) return;
       usadas[frase] = true;
-      per[escolha.campo].push(frase);
+      per[campo].push(frase);
     });
+  });
+  /* negações registradas, para reconciliar o corpo do texto do modelo
+     e do arquivo do Drive com a descrição (tabela, corpo e PDF) */
+  per.negacoes = entradas.filter(function(e){ return e.processo; })
+    .sort(function(a, b){ return a.pos - b.pos; })
+    .map(function(e){ return montarNegacao(e, nome, genero); });
   return per;
 }
 
@@ -1222,7 +1761,7 @@ function renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia, pre
       row.forEach(function(c, ci){
         var cab = b.aspectos && ri === 0;
         var marca = b.aspectos && ci > 0;
-        var texto = preencher(reconciliar(c.text));
+        var texto = preencher(reconciliar(c.text, true));
         if(b.ident && /estudante\s*:/i.test(texto) && !validoNome(texto.replace(/.*estudante\s*:/i, "")))
           texto = "Estudante: " + nomeCompleto;
         if(b.aspectos && /precisa melhorar/i.test(texto)) texto = "Necessita de mais vivências";
@@ -1348,20 +1887,12 @@ function gerar(origem){
   var m = MODELS[state.model];
   var desc = $("desc").value.trim();
   var per = insertedSentences(desc, primeiro, state.genero);
-  /* Se a professora descreveu que a criança ainda não compartilha, o
-     trecho do modelo que afirma a partilha é reconciliado para "em
-     processo", para o parecer não contradizer a descrição. Todo o
-     restante do corpo do modelo permanece sem modificação. */
-  var partilhaEmProcesso = per[0].some(function(f){
-    return f.indexOf("processo de aprendizagem quanto à partilha") >= 0;
-  });
-  function reconciliarPartilha(texto){
-    if(!partilhaEmProcesso) return texto;
-    return texto
-      .replace(/compartilha objetos, enredos e cenários/g,
-               "encontra-se em processo de aprendizagem da partilha de objetos, enredos e cenários")
-      .replace(/compartilha brinquedos/g, "vem aprendendo a partilhar brinquedos");
-  }
+  /* Se a professora descreveu que o estudante ainda não faz algo
+     (não reconhece, não participa, faz só com auxílio, fala difícil
+     de compreender...), nenhum trecho pronto do modelo ou do arquivo
+     do Drive pode afirmar o contrário: só esse trecho é reconciliado
+     para linguagem de processo, sem mexer no restante do corpo. */
+  var reconciliar = criarReconciliador(per.negacoes || []);
   var prof = nomeProprio($("prof").value.trim());
   var turmaLetra = $("turmaLetra").value.trim().toUpperCase();
   var dia = $("dia").value.trim();
@@ -1381,7 +1912,7 @@ function gerar(origem){
   if(state.imported){
     $("sheet").innerHTML = '<div class="inner">' + cabecalhoHtml() +
       renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia,
-                      preencherPlaceholders, reconciliarPartilha) + '</div>';
+                      preencherPlaceholders, reconciliar) + '</div>';
     corrigirFolha();
     montarTabelaIA(per);
     $("result").style.display = "block";
@@ -1409,13 +1940,13 @@ function gerar(origem){
   h += '<tr><td colspan="3"><b>Período Avaliativo:</b> 3º Trimestre – Ano Letivo de 2026.</td></tr>' +
        '</tbody></table>';
   h += '<p class="eixos sem-recuo" data-role="p" data-indent="0"><b>Eixos Estruturantes Avaliados:</b> Interação, Brincadeira, Exploração, Expressão, Conhecimento.</p>';
-  if(m.intro) h += '<p class="intro" data-role="p">' + esc(ajustarTexto(m.intro, primeiro)) + '</p>';
+  if(m.intro) h += '<p class="intro" data-role="p">' + esc(ajustarTexto(reconciliar(m.intro), primeiro)) + '</p>';
 
   m.sections.forEach(function(sec, si){
     h += '<h3 data-role="h">' + esc(/^[0-9]\./.test(sec.title) ? sec.title : "• " + sec.title + ":") + '</h3>';
-    if(sec.subtitle) h += '<p class="sem-recuo" data-role="p" data-indent="0">' + esc(sec.subtitle) + '</p>';
+    if(sec.subtitle) h += '<p class="sem-recuo" data-role="p" data-indent="0">' + esc(reconciliar(sec.subtitle)) + '</p>';
     (sec.paras || []).forEach(function(p){
-      h += '<p data-role="p">' + esc(ajustarTexto(reconciliarPartilha(p), primeiro)) + '</p>';
+      h += '<p data-role="p">' + esc(ajustarTexto(reconciliar(p), primeiro)) + '</p>';
     });
     if(sec.aspects && sec.aspects.length){
       h += '<table class="doc aspectos" data-role="aspect-table"><thead><tr>' +
@@ -1423,7 +1954,7 @@ function gerar(origem){
            '<th class="marca">Em processo</th><th class="marca">Necessita de mais vivências</th>' +
            '</tr></thead><tbody>';
       sec.aspects.forEach(function(a){
-        h += '<tr><td class="aspecto">' + esc(a) + '</td>' +
+        h += '<tr><td class="aspecto">' + esc(ajustarTexto(reconciliar(a, true), primeiro)) + '</td>' +
              '<td class="marca">( )</td><td class="marca">( )</td><td class="marca">( )</td></tr>';
       });
       h += '</tbody></table>';
@@ -1439,18 +1970,18 @@ function gerar(origem){
   if(m.concl_satisfatoria){
     var concl = state.concl === "satisfatoria" ? m.concl_satisfatoria : m.concl_processo;
     h += '<h3 data-role="h">Conclusão:</h3>';
-    h += '<p data-role="p">' + esc(preencherPlaceholders(concl)) + '</p>';
+    h += '<p data-role="p">' + esc(reconciliar(preencherPlaceholders(concl))) + '</p>';
   }
   (m.extra || []).forEach(function(sec){
     h += '<h3 data-role="h">' + esc(sec.title) + ':</h3>';
     sec.paras.forEach(function(p){
-      h += '<p data-role="p">' + esc(ajustarTexto(p, primeiro)) + '</p>';
+      h += '<p data-role="p">' + esc(ajustarTexto(reconciliar(p), primeiro)) + '</p>';
     });
   });
   if(m.freq_regular){
     var freqTxt = state.freq === "regular" ? m.freq_regular : m.freq_irregular;
     h += '<h3 data-role="h">Frequência:</h3>';
-    h += '<p data-role="p">' + esc(ajustarTexto(freqTxt, primeiro)) + '</p>';
+    h += '<p data-role="p">' + esc(ajustarTexto(reconciliar(freqTxt), primeiro)) + '</p>';
   }
   /* tabela de assinaturas do parecer original (parte de baixo) */
   h += '<div class="assinaturas" data-role="sign">' +
@@ -1505,6 +2036,11 @@ var CORRECOES = [
   [/\bautonomo\b/gi,"autônomo"],[/\bautonoma\b/gi,"autônoma"],
   [/\bsociavel\b/gi,"sociável"],[/\btimida\b/gi,"tímida"],[/\btimido\b/gi,"tímido"],
   [/\bperiodo\b/gi,"período"],
+  [/\batencao\b/gi,"atenção"],[/\bconcentracao\b/gi,"concentração"],
+  [/\bauxilio\b/gi,"auxílio"],[/\bmediacao\b/gi,"mediação"],
+  [/\borientacao\b/gi,"orientação"],[/\borientacoes\b/gi,"orientações"],
+  [/\bcompreensao\b/gi,"compreensão"],[/\bnumero\b/gi,"número"],[/\bnumeros\b/gi,"números"],
+  [/\bcadarco\b/gi,"cadarço"],[/\birritacao\b/gi,"irritação"],
   [/\bprecisa melhorar\b/gi,"necessita de mais vivências"],
   [/\bprecisam melhorar\b/gi,"necessitam de mais vivências"],
   [/\batrasad[ao]s?\b/gi,"em processo de construção de suas aprendizagens"],
