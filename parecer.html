@@ -97,13 +97,26 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 #btnPrint{border:2px solid var(--purple);background:transparent;color:var(--purple)}
 @media (prefers-color-scheme: dark){#btnPrint{color:var(--purple2);border-color:var(--purple2)}}
 .actions button:disabled{opacity:.55;cursor:wait}
-.sheet{background:var(--sheet);color:var(--sheet-ink);border-radius:6px;box-shadow:var(--shadow);
-  padding:0 0 26px;overflow:hidden;font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.5}
-.sheet .strip{height:10px;background:linear-gradient(90deg,#3f51b5 0 26%,#9a93c9 26% 32%,#f7ecc8 32% 47%,#f6c453 47% 63%,#ef5350 63% 78%,#3f51b5 78% 100%)}
-/* ABNT: A4, margens 3 cm (superior/esquerda) e 2 cm (inferior/direita),
-   Times New Roman 12, espaçamento 1,5, justificado, recuo de 1,25 cm */
-.sheet .inner{padding:26px 18px 20px 24px}
-@media(min-width:640px){.sheet .inner{padding:42px 40px 30px 58px}}
+/* Folha do parecer com a borda/moldura colorida do programa em volta de
+   todo o documento (modelo embutido ou arquivo vindo do Drive). A moldura
+   é desenhada com os segmentos coloridos do papel timbrado original. */
+.sheet{color:var(--sheet-ink);border-radius:6px;box-shadow:var(--shadow);
+  padding:0;overflow:hidden;font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.5;
+  background-color:var(--sheet);
+  background-image:
+    linear-gradient(90deg,#3b4a9e 0 25%,#9a93c9 25% 30%,#f7ecc8 30% 44%,#f6c453 44% 62%,#ef5350 62% 77%,#3b4a9e 77% 100%),
+    linear-gradient(90deg,#3b4a9e 0 25%,#9a93c9 25% 30%,#f7ecc8 30% 44%,#f6c453 44% 62%,#ef5350 62% 77%,#3b4a9e 77% 100%),
+    linear-gradient(180deg,#ef5350 0 9%,#f6c453 9% 24%,#f7ecc8 24% 34%,#9a93c9 34% 38%,#3b4a9e 38% 56%,#ef5350 56% 65%,#f6c453 65% 79%,#f7ecc8 79% 88%,#9a93c9 88% 100%),
+    linear-gradient(180deg,#ef5350 0 9%,#f6c453 9% 24%,#f7ecc8 24% 34%,#9a93c9 34% 38%,#3b4a9e 38% 56%,#ef5350 56% 65%,#f6c453 65% 79%,#f7ecc8 79% 88%,#9a93c9 88% 100%);
+  background-size:100% 10px,100% 10px,10px 100%,10px 100%;
+  background-position:top left,bottom left,top left,top right;
+  background-repeat:no-repeat;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ABNT dentro da borda: margens proporcionais a 3 cm (superior/esquerda)
+   e 2 cm (inferior/direita), Times New Roman 12, espaçamento 1,5,
+   justificado, recuo de 1,25 cm */
+.sheet .inner{padding:30px 26px 28px 30px}
+@media(min-width:640px){.sheet .inner{padding:48px 44px 36px 62px}}
 .sheet-head{display:flex;align-items:center;gap:10px;text-align:center}
 .sheet-head img{width:54px;height:54px;object-fit:contain;flex:0 0 auto}
 @media(min-width:640px){.sheet-head img{width:70px;height:70px}}
@@ -115,7 +128,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .ident .cmei{text-align:center;font-weight:700}
 .ident b{font-weight:700}
 .eixos{margin:14px 0 0;font-size:12pt;text-indent:0!important}
-.sheet p{font-size:12pt;line-height:1.5;text-align:justify;text-justify:inter-word;margin:0;text-indent:1.25cm;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;overflow-wrap:break-word}
+.sheet p{font-size:12pt;line-height:1.5;text-align:justify;text-justify:inter-word;text-align-last:left;margin:0;text-indent:1.25cm;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-spacing:normal;letter-spacing:0}
 .sheet p.intro{margin-top:6px}
 .sheet p.sem-recuo{text-indent:0}
 .sheet h3{font-size:12pt;font-weight:700;line-height:1.5;margin:18px 0 6px;text-align:left;color:#111;text-indent:0}
@@ -126,6 +139,8 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .sheet table.doc{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:11pt;line-height:1.35;table-layout:auto}
 .sheet table.doc th,.sheet table.doc td{border:1px solid #333;padding:6px 8px;vertical-align:top;text-align:left;overflow-wrap:break-word}
 .sheet table.doc td.cmei{text-align:center;font-weight:700}
+.sheet table.doc[data-role="ident-table"]{table-layout:fixed}
+.sheet table.doc[data-role="ident-table"] td{overflow-wrap:break-word}
 .sheet table.doc th{background:#f0f0f0;font-weight:700}
 .sheet table.aspectos td.aspecto{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;line-height:1.6}
 .sheet table.aspectos th.marca,.sheet table.aspectos td.marca{text-align:center;width:15%}
@@ -145,10 +160,13 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 .sheet table.assin td{border:0;padding:26px 0 0}
 .sheet table.assin .linha{border-top:1px solid #333;width:min(320px,85%);padding-top:5px;font-size:10pt;text-align:left}
 @media print{
-  @page{size:A4;margin:3cm 2cm 2cm 3cm}
+  /* borda a 12 mm da margem da folha; texto nas margens ABNT dentro dela:
+     12+18=30 mm superior/esquerda e 12+8=20 mm inferior/direita */
+  @page{size:A4;margin:12mm}
   body{background:#fff} main{padding:0;max-width:none}
-  .sheet{font-size:12pt;line-height:1.5}
-  .sheet .inner{padding:0}
+  .sheet{font-size:12pt;line-height:1.5;box-shadow:none;border-radius:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .inner{padding:18mm 8mm 8mm 18mm}
   .sheet p{font-size:12pt;line-height:1.5;text-align:justify;text-indent:1.25cm}
   .sheet h3{font-size:12pt}
   .sheet table.doc{font-size:11pt}
@@ -165,7 +183,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
     <button type="button" class="drive-btn" id="btnDrive">Selecionar parecer do Drive</button>
     <input type="file" id="arquivoDrive" hidden
       accept=".docx,.doc,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/pdf">
-    <p class="hint">Toque no botão e escolha, nas pastas do seu Google Drive, o parecer individual do aluno (arquivo .docx). O programa abre esse arquivo aqui no seu aparelho, com o cabeçalho e o nome do aluno, as tabelas, o corpo do texto e as assinaturas, para você modificar. Nada é enviado nem salvo em servidor.</p>
+    <p class="hint">Toque no botão e escolha, nas pastas do seu Google Drive, o parecer individual do aluno (arquivo .docx). O programa abre esse arquivo aqui no seu aparelho e encaixa o nome do aluno e o corpo do texto no layout completo do parecer: a borda colorida, o cabeçalho com os brasões, a tabela de identificação em cima, as tabelas de aspectos quando houver e a tabela de assinaturas embaixo permanecem, na tela, na impressão e no PDF. Nada é enviado nem salvo em servidor.</p>
     <div class="drive-status" id="driveStatus" role="status"></div>
     <div class="ou">ou escolha um modelo</div>
     <label class="flabel" for="busca">Procurar modelo de parecer</label>
@@ -239,7 +257,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem;min-height:36px;display:
 
   <section class="card" id="result" aria-label="Parecer pronto">
     <h2><span class="n">4</span> Parecer pronto</h2>
-    <p class="hint" style="margin:0 0 12px">O parecer sai nas normas da ABNT (folha A4, margens de 3 cm e 2 cm, Times New Roman 12, espaçamento 1,5, texto justificado com recuo de 1,25 cm), com correção ortográfica, a tabela de identificação em cima e a tabela de assinaturas embaixo. Você pode tocar no texto para ajustar qualquer parte antes de baixar.</p>
+    <p class="hint" style="margin:0 0 12px">O parecer sai com a borda colorida e nas normas da ABNT dentro dela (folha A4, margens de 3 cm e 2 cm, Times New Roman 12, espaçamento 1,5, texto justificado com recuo de 1,25 cm), com correção ortográfica, a tabela de identificação em cima e a tabela de assinaturas embaixo — também quando o parecer vem do Drive. Você pode tocar no texto para ajustar qualquer parte antes de baixar.</p>
     <div class="sheet" id="sheet" contenteditable="true" spellcheck="true" lang="pt-BR"></div>
     <div class="actions">
       <button type="button" id="btnPdf">Baixar PDF</button>
@@ -757,19 +775,59 @@ function blocosDocx(xml){
   var doc = new DOMParser().parseFromString(xml, "text/xml");
   var body = descendentes(doc.documentElement, "body")[0] || doc.documentElement;
   var brutos = [];
+  function empurrarTabela(tbl){
+    /* tabela de layout com uma única célula contendo outra tabela:
+       vale a tabela de dentro (identificação/aspectos/assinaturas) */
+    var linhas = filhos(tbl, "tr");
+    if(linhas.length === 1){
+      var celulas = filhos(linhas[0], "tc");
+      if(celulas.length === 1){
+        var internas = filhos(celulas[0], "tbl");
+        if(internas.length){
+          internas.forEach(empurrarTabela);
+          return;
+        }
+      }
+    }
+    var rows = tabelaDocx(tbl);
+    if(rows.length) brutos.push({type:"table", rows:rows});
+  }
   function andar(el){
     for(var i=0;i<el.childNodes.length;i++){
       var c = el.childNodes[i];
       if(c.nodeType !== 1) continue;
       var n = nomeLocal(c);
       if(n === "p"){
-        paragrafosDocx(c).forEach(function(t){
-          t = limparImportado(t);
-          if(t) brutos.push({type:"p", text:t});
-        });
+        /* caixas de texto do parecer original: parágrafos e TABELAS de
+           dentro da caixa entram como blocos próprios, sem perder a
+           estrutura da tabela de identificação/aspectos/assinaturas */
+        var caixas = descendentes(c, "txbxContent");
+        if(caixas.length){
+          var textosCaixa = [];
+          caixas.forEach(function(cx){
+            for(var k=0;k<cx.childNodes.length;k++){
+              var filho = cx.childNodes[k];
+              if(filho.nodeType !== 1) continue;
+              var nf = nomeLocal(filho);
+              if(nf === "p"){
+                var t = limparImportado(textoNo(filho, true));
+                if(t){ brutos.push({type:"p", text:t}); textosCaixa.push(t); }
+              } else if(nf === "tbl"){
+                empurrarTabela(filho);
+              }
+            }
+          });
+          var principal = limparImportado(textoNo(c, true));
+          if(principal && textosCaixa.indexOf(principal) < 0)
+            brutos.push({type:"p", text:principal});
+        } else {
+          paragrafosDocx(c).forEach(function(t){
+            t = limparImportado(t);
+            if(t) brutos.push({type:"p", text:t});
+          });
+        }
       } else if(n === "tbl"){
-        var rows = tabelaDocx(c);
-        if(rows.length) brutos.push({type:"table", rows:rows});
+        empurrarTabela(c);
       } else if(n === "sdt"){
         var conteudo = descendentes(c, "sdtContent")[0];
         if(conteudo) andar(conteudo);
@@ -839,6 +897,16 @@ function classificarBlocos(brutos){
       var tudo = b.rows.map(function(r){ return r.map(function(c){ return c.text; }).join(" "); }).join(" ");
       var mEst = tudo.match(/Estudante\s*:\s*([^|]*?)(?=Professor|Turma|Turno|Período|$)/i);
       if(mEst && validoNome(limparImportado(mEst[1]))) estudante = limparImportado(mEst[1]);
+      /* tabela de assinaturas vinda do Drive vira a tabela de assinaturas
+         do programa, com as linhas para assinar */
+      if(/assinatura dos responsáveis/i.test(tudo)){
+        var rotulosTab = ["PROFESSOR(A)","DIRETORA ESCOLAR","SUPERVISORA PEDAGÓGICA","RESPONSÁVEL PELO ESTUDANTE"]
+          .filter(function(r){ return norm(tudo).indexOf(norm(r)) >= 0; });
+        empurrar({type:"sign", labels: rotulosTab.length ? rotulosTab :
+          ["PROFESSOR(A)","DIRETORA ESCOLAR","SUPERVISORA PEDAGÓGICA","RESPONSÁVEL PELO ESTUDANTE"]});
+        aposAssinaturas = true;
+        return;
+      }
       empurrar({type:"table", rows:b.rows,
                 aspectos:/aspectos avaliados/i.test(tudo),
                 ident:/estudante\s*:/i.test(tudo)});
@@ -846,7 +914,7 @@ function classificarBlocos(brutos){
     }
     var t = limparImportado(b.text);
     if(!t) return;
-    if(/^(prefeitura de mandaguaçu|secretaria de educação|relatório individual)$/i.test(t)) return;
+    if(/^(prefeitura de mandaguaçu(\s*-\s*paraná)?|secretaria de educação|relatório individual)$/i.test(t)) return;
     var mEixos = t.match(/^(Eixos Estruturantes Avaliados:\s*[^.]*\.)\s*(.*)$/i);
     if(mEixos){
       empurrar({type:"eixos", text:limparImportado(mEixos[1])});
@@ -1144,11 +1212,39 @@ function renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia, pre
            (frase ? '' : ' hidden') + '>' + esc(frase) + '</p>';
   }
   var temIdent = blocks.some(function(b){ return b.type === "ident" || (b.type === "table" && b.ident); });
-  var temSign = blocks.some(function(b){ return b.type === "sign"; });
+  var blocoSign = blocks.filter(function(b){ return b.type === "sign"; })[0];
   var temData = blocks.some(function(b){ return b.type === "date"; });
+  function tabelaHtml(b){
+    var t = '<table class="doc' + (b.aspectos ? ' aspectos' : '') + '" data-role="' +
+         (b.aspectos ? 'aspect-table' : (b.ident ? 'ident-table' : 'table')) + '"><tbody>';
+    b.rows.forEach(function(row, ri){
+      t += "<tr>";
+      row.forEach(function(c, ci){
+        var cab = b.aspectos && ri === 0;
+        var marca = b.aspectos && ci > 0;
+        var texto = preencher(reconciliar(c.text));
+        if(b.ident && /estudante\s*:/i.test(texto) && !validoNome(texto.replace(/.*estudante\s*:/i, "")))
+          texto = "Estudante: " + nomeCompleto;
+        if(b.aspectos && /precisa melhorar/i.test(texto)) texto = "Necessita de mais vivências";
+        if(b.aspectos && /^em desenvolvimento$/i.test(texto)) texto = "Em processo";
+        var classe = marca ? ' class="marca"'
+          : (b.aspectos && ci === 0 ? ' class="aspecto"'
+          : (b.ident && ri === 0 && c.span >= 3 ? ' class="cmei"' : ''));
+        t += (cab ? '<th' : '<td') + classe +
+             (c.span > 1 ? ' colspan="' + c.span + '"' : '') + '>' + esc(texto) +
+             (cab ? '</th>' : '</td>');
+      });
+      t += "</tr>";
+    });
+    return t + "</tbody></table>";
+  }
   var h = "";
   var blocoIdent = blocks.filter(function(b){ return b.type === "ident"; })[0];
+  var blocoIdentTabela = blocks.filter(function(b){ return b.type === "table" && b.ident; })[0];
   var blocoEixos = blocks.filter(function(b){ return b.type === "eixos"; })[0];
+  /* a tabela de identificação fica sempre em cima, logo abaixo do
+     cabeçalho, venha ela em parágrafos ou em tabela no arquivo do Drive;
+     se o arquivo não trouxer, entra a tabela do programa */
   if(blocoIdent){
     var fi = blocoIdent.fields;
     h += tabelaIdentHtml(fi.escola,
@@ -1156,14 +1252,20 @@ function renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia, pre
       validoNome(fi.professor) ? nomeProprio(fi.professor) : prof,
       fi.turma, fi.turmaLetra || turmaLetra,
       fi.turno || $("turno").value, fi.periodo);
+  } else if(blocoIdentTabela){
+    h += tabelaHtml(blocoIdentTabela);
   } else if(!temIdent){
     h += tabelaIdentHtml("Centro Municipal de Educação Infantil Favo de Mel",
       nomeCompleto, prof, "", turmaLetra, $("turno").value, "");
   }
-  if(blocoEixos)
-    h += '<p class="eixos sem-recuo" data-role="p" data-indent="0">' + esc(blocoEixos.text) + '</p>';
+  h += '<p class="eixos sem-recuo" data-role="p" data-indent="0">' +
+    esc(blocoEixos ? blocoEixos.text :
+      "Eixos Estruturantes Avaliados: Interação, Brincadeira, Exploração, Expressão, Conhecimento.") + '</p>';
   blocks.forEach(function(b, idx){
-    if(b.type === "ident" || b.type === "eixos"){
+    /* identificação e eixos já entraram em cima; assinaturas entram no
+       fim: importar do Drive nunca faz sumir nem duplicar as tabelas */
+    if(b.type === "ident" || b.type === "eixos" || b.type === "sign" ||
+       (b.type === "table" && b.ident)){
       (inserirApos[idx] || []).slice().sort().forEach(function(campo){ h += fraseHtml(campo); });
       return;
     }
@@ -1172,41 +1274,12 @@ function renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia, pre
         h += '<h3 data-role="h">• ' + esc(BNCC_FIELDS[campo]) + ':</h3>' + fraseHtml(campo);
       });
     }
-    if(b.type === "ident"){
-      var f = b.fields;
-      h += tabelaIdentHtml(f.escola,
-        validoNome(f.estudante) ? nomeProprio(f.estudante) : nomeCompleto,
-        validoNome(f.professor) ? nomeProprio(f.professor) : prof,
-        f.turma, f.turmaLetra || turmaLetra,
-        f.turno || $("turno").value, f.periodo);
-    } else if(b.type === "eixos"){
-      h += '<p class="eixos sem-recuo" data-role="p" data-indent="0">' + esc(b.text) + '</p>';
-    } else if(b.type === "h"){
+    if(b.type === "h"){
       h += '<h3 data-role="h">' + esc(/^[0-9]\./.test(b.text) || /^(conclusão|frequência)$/i.test(b.text)
              ? b.text + (/^(conclusão|frequência)$/i.test(b.text) ? ":" : "")
              : "• " + b.text + ":") + '</h3>';
     } else if(b.type === "table"){
-      h += '<table class="doc' + (b.aspectos ? ' aspectos' : '') + '" data-role="' +
-           (b.aspectos ? 'aspect-table' : (b.ident ? 'ident-table' : 'table')) + '"><tbody>';
-      b.rows.forEach(function(row, ri){
-        h += "<tr>";
-        row.forEach(function(c, ci){
-          var cab = b.aspectos && ri === 0;
-          var marca = b.aspectos && ci > 0;
-          var texto = preencher(reconciliar(c.text));
-          if(b.ident && /estudante\s*:/i.test(texto) && !validoNome(texto.replace(/.*estudante\s*:/i, "")))
-            texto = "Estudante: " + nomeCompleto;
-          if(b.aspectos && /precisa melhorar/i.test(texto)) texto = "Necessita de mais vivências";
-          if(b.aspectos && /^em desenvolvimento$/i.test(texto)) texto = "Em processo";
-          h += (cab ? '<th' : '<td') + (marca ? ' class="marca"' : (b.aspectos && ci === 0 ? ' class="aspecto"' : '')) +
-               (c.span > 1 ? ' colspan="' + c.span + '"' : '') + '>' + esc(texto) +
-               (cab ? '</th>' : '</td>');
-        });
-        h += "</tr>";
-      });
-      h += "</tbody></table>";
-    } else if(b.type === "sign"){
-      h += assinaturasHtml(b.labels);
+      h += tabelaHtml(b);
     } else if(b.type === "date"){
       var data = b.text.replace(/x{3,}/gi, dia || ".......")
                        .replace(/\.{3,}/, dia || ".......");
@@ -1223,9 +1296,12 @@ function renderImportado(per, primeiro, nomeCompleto, prof, turmaLetra, dia, pre
       h += '<h3 data-role="h">• ' + esc(BNCC_FIELDS[campo]) + ':</h3>' + fraseHtml(campo);
     });
   }
-  if(!temSign) h += assinaturasHtml(["PROFESSOR(A)","DIRETORA ESCOLAR","SUPERVISORA PEDAGÓGICA","RESPONSÁVEL PELO ESTUDANTE"]);
   if(!temData) h += '<p data-role="date" class="sem-recuo" style="text-align:right;margin-top:26px">Mandaguaçu, ' +
     (dia ? esc(dia) : ".......") + ' de dezembro de 2026.</p>';
+  /* tabela de assinaturas sempre embaixo, com os rótulos do arquivo
+     importado quando houver */
+  h += assinaturasHtml(blocoSign ? blocoSign.labels :
+    ["PROFESSOR(A)","DIRETORA ESCOLAR","SUPERVISORA PEDAGÓGICA","RESPONSÁVEL PELO ESTUDANTE"]);
   return h;
 }
 
@@ -1444,10 +1520,12 @@ function corrigirTexto(t, capitalizar){
     "Apresentou frequência irregular ao longo do período, com acolhimento da instituição, que manteve a mediação pedagógica para favorecer a continuidade de suas vivências e aprendizagens, respeitando seu ritmo.");
   CORRECOES.forEach(function(c){ t = t.replace(c[0], c[1]); });
   /* concordância e formas frequentes, sem alterar o sentido */
-  t = t.replace(/\bprofessor\s*\(\s*a\s*\)/gi,"professor(a)")
-       .replace(/\bprofessora\s*\(\s*a\s*\)/gi,"professor(a)")
-       .replace(/\bo\s*\(\s*a\s*\)/gi,"o(a)")
-       .replace(/\bindagado\s*\(\s*a\s*\)/gi,"indagado(a)")
+  t = t.replace(/\bprofessor(a)?\s*\(\s*a\s*\)/gi, function(m){
+         return (m.charAt(0) === "P" ? "P" : "p") + "rofessor(a)"; })
+       .replace(/\bo\s*\(\s*a\s*\)/gi, function(m){
+         return (m.charAt(0) === "O" ? "O" : "o") + "(a)"; })
+       .replace(/\bindagado\s*\(\s*a\s*\)/gi, function(m){
+         return (m.charAt(0) === "I" ? "I" : "i") + "ndagado(a)"; })
        .replace(/\bBase Nacional Curricular\b/g,"Base Nacional Comum Curricular")
        .replace(/\b(\w+)\s+\1\b/gi,"$1");
   /* pontuação e espaços: nunca juntar palavras */
@@ -1567,20 +1645,57 @@ function montarPdf(imgs){
     var W = 210, H = 297, ML = 30, MR = 20, MT = 30, MB = 20;
     var largura = W - ML - MR, y = MT;
     var LH = 12 * 1.5 * 0.3528; /* 12 pt x 1,5 em mm = 6,35 mm */
+    /* borda/moldura colorida do parecer em todas as páginas, igual à da
+       tela: segmentos do papel timbrado a 7 mm da margem da folha, com o
+       texto nas margens da ABNT dentro dela */
+    function borda(){
+      var inset = 7, esp = 3.2;
+      var cores = {azul:[59,74,158], lavanda:[154,147,201], creme:[247,236,200],
+                   amarelo:[246,196,83], vermelho:[239,83,80]};
+      var horiz = [[0,.25,"azul"],[.25,.30,"lavanda"],[.30,.44,"creme"],
+                   [.44,.62,"amarelo"],[.62,.77,"vermelho"],[.77,1,"azul"]];
+      var vert = [[0,.09,"vermelho"],[.09,.24,"amarelo"],[.24,.34,"creme"],
+                  [.34,.38,"lavanda"],[.38,.56,"azul"],[.56,.65,"vermelho"],
+                  [.65,.79,"amarelo"],[.79,.88,"creme"],[.88,1,"lavanda"]];
+      horiz.forEach(function(seg){
+        var c = cores[seg[2]]; doc.setFillColor(c[0], c[1], c[2]);
+        var x0 = inset + seg[0] * (W - inset*2), w = (seg[1]-seg[0]) * (W - inset*2);
+        doc.rect(x0, inset, w, esp, "F");
+        doc.rect(x0, H - inset - esp, w, esp, "F");
+      });
+      vert.forEach(function(seg){
+        var c = cores[seg[2]]; doc.setFillColor(c[0], c[1], c[2]);
+        var y0 = inset + seg[0] * (H - inset*2), hgt = (seg[1]-seg[0]) * (H - inset*2);
+        doc.rect(inset, y0, esp, hgt, "F");
+        doc.rect(W - inset - esp, y0, esp, hgt, "F");
+      });
+    }
     function cabecalho(){
-      if(imgs[0]) doc.addImage(imgs[0], "JPEG", ML, 10, 16, 16);
-      if(imgs[1]) doc.addImage(imgs[1], "JPEG", W - MR - 16, 10, 16, 16);
+      borda();
+      if(imgs[0]) doc.addImage(imgs[0], "JPEG", ML, 12, 16, 16);
+      if(imgs[1]) doc.addImage(imgs[1], "JPEG", W - MR - 16, 12, 16, 16);
       doc.setFont("times", "bold"); doc.setFontSize(12); doc.setTextColor(0,0,0);
-      doc.text("Prefeitura de Mandaguaçu-Paraná", W/2, 14, {align:"center"});
+      doc.text("Prefeitura de Mandaguaçu-Paraná", W/2, 16, {align:"center"});
       doc.setFont("times", "normal");
-      doc.text("Secretaria de Educação", W/2, 19.5, {align:"center"});
+      doc.text("Secretaria de Educação", W/2, 21.5, {align:"center"});
       doc.setFont("times", "bold");
-      doc.text("RELATÓRIO INDIVIDUAL", W/2, 25, {align:"center"});
+      doc.text("RELATÓRIO INDIVIDUAL", W/2, 27, {align:"center"});
     }
     cabecalho();
     function novaPagina(){ doc.addPage(); cabecalho(); y = MT; }
     function quebrar(texto, larguraLinha, larguraPrimeira){
-      var palavras = texto.split(/\s+/).filter(Boolean), linhas = [], atual = "";
+      var palavras = [];
+      texto.split(/\s+/).filter(Boolean).forEach(function(pal){
+        /* palavra maior que a linha é partida, nunca cortada nem sobreposta */
+        while(doc.getTextWidth(pal) > larguraLinha && pal.length > 1){
+          var corte = pal.length - 1;
+          while(corte > 1 && doc.getTextWidth(pal.slice(0, corte)) > larguraLinha) corte--;
+          palavras.push(pal.slice(0, corte));
+          pal = pal.slice(corte);
+        }
+        if(pal) palavras.push(pal);
+      });
+      var linhas = [], atual = "";
       var limite = larguraPrimeira;
       palavras.forEach(function(pal){
         var teste = atual ? atual + " " + pal : pal;
@@ -1589,6 +1704,25 @@ function montarPdf(imgs){
       });
       if(atual) linhas.push(atual);
       return linhas;
+    }
+    /* justificação desenhada palavra por palavra: cada linha (menos a
+       última do parágrafo) termina exatamente na margem direita, sem
+       depender do justify da biblioteca, que desconfigurava o texto */
+    function linhaJustificada(linha, x, yy, larguraAlvo){
+      var palavras = linha.split(/\s+/).filter(Boolean);
+      if(palavras.length < 2){ doc.text(linha, x, yy); return; }
+      var soma = 0;
+      palavras.forEach(function(pal){ soma += doc.getTextWidth(pal); });
+      var espaco = (larguraAlvo - soma) / (palavras.length - 1);
+      var normal = doc.getTextWidth(" ");
+      if(espaco < normal * 0.5 || espaco > normal * 3.5){
+        doc.text(linha, x, yy); return;
+      }
+      var cx = x;
+      palavras.forEach(function(pal){
+        doc.text(pal, cx, yy);
+        cx += doc.getTextWidth(pal) + espaco;
+      });
     }
     function escrever(texto, opts){
       opts = opts || {};
@@ -1607,9 +1741,10 @@ function montarPdf(imgs){
         if(opts.align === "center") x = W/2;
         if(opts.align === "right") x = W - MR;
         var justificar = opts.justify && i < linhas.length - 1;
-        doc.text(linha, x, y + lh * 0.72,
-          {align: opts.align || (justificar ? "justify" : "left"),
-           maxWidth: justificar ? largura - (i === 0 ? recuo : 0) : undefined});
+        if(justificar)
+          linhaJustificada(linha, x, y + lh * 0.72, largura - (i === 0 ? recuo : 0));
+        else
+          doc.text(linha, x, y + lh * 0.72, {align: opts.align || "left"});
         y += lh;
       });
       if(opts.after) y += opts.after;
@@ -1656,9 +1791,11 @@ function montarPdf(imgs){
           doc.setFontSize(size); doc.setTextColor(0,0,0);
           linhasCelula(c, w).forEach(function(linha, i, todas){
             var justificar = !c.center && i < todas.length - 1 && linha.length > 24;
-            doc.text(linha, c.center ? x + w/2 : x + pad, y + pad + lh*(i + 0.78),
-              {align: c.center ? "center" : (justificar ? "justify" : "left"),
-               maxWidth: justificar ? w - pad*2 : undefined});
+            if(justificar)
+              linhaJustificada(linha, x + pad, y + pad + lh*(i + 0.78), w - pad*2);
+            else
+              doc.text(linha, c.center ? x + w/2 : x + pad, y + pad + lh*(i + 0.78),
+                {align: c.center ? "center" : "left"});
           });
           x += w;
         });
