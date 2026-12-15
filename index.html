@@ -1686,8 +1686,16 @@ document.getElementById("btn-corrigir").addEventListener("click",function(){
 /* ===== Geração do PDF no próprio navegador (sem serviços externos) =====
    Monta um arquivo .pdf de verdade (A4) com o cabeçalho e os logotipos,
    todas as seções do plano como estão na tela (inclusive edições),
-   brincadeiras da tarde antes da avaliação e quebra de páginas. */
-var PDF_W=595.28,PDF_H=841.89,PDF_M=30,PDF_CW=PDF_W-PDF_M*2;
+   brincadeiras da tarde antes da avaliação e quebra de páginas.
+   O plano sai um pouco menor na folha A4: a borda colorida fica afastada
+   das beiras do papel (margem branca de 40pt nas laterais e 54pt em cima
+   e embaixo, cerca de 14mm e 19mm), com espaço para recortar com a
+   tesoura sem cortar a borda e colar o plano recortado (cerca de
+   182 x 259mm) na folha do caderno grande. Texto, cabeçalho e logotipos
+   acompanham a redução na mesma proporção. */
+var PDF_W=595.28,PDF_H=841.89;
+var PDF_BORDA_X=40,PDF_BORDA_Y=54; /* margem branca fora da borda */
+var PDF_M=56,PDF_MT=70,PDF_CW=PDF_W-PDF_M*2; /* margem do conteúdo, dentro da borda */
 var ESCALA_PDF=1,ULTIMA_ESCALA_PDF=1;
 /* Larguras oficiais (AFM) da Helvetica e da Helvetica-Bold do PDF, em
    milésimos de em, para os códigos 32 a 255 do WinAnsi. Medir com a fonte
@@ -1782,7 +1790,7 @@ function quebrarLinhas(segs,size,maxW,firstW){
 }
 function itensTexto(segs,opts){
   opts=opts||{};
-  var size=(opts.size||9.6)*ESCALA_PDF,leading=(opts.leading||11.8)*ESCALA_PDF,indent=(opts.indent||0)*ESCALA_PDF;
+  var size=(opts.size||9.6)*ESCALA_PDF,leading=(opts.leading||11.1)*ESCALA_PDF,indent=(opts.indent||0)*ESCALA_PDF;
   var padBg=opts.bg?8*ESCALA_PDF:0;
   var avail=PDF_CW-indent-padBg*2;
   var linhas=quebrarLinhas(segs,size,avail,avail);
@@ -1796,7 +1804,7 @@ function itensTexto(segs,opts){
   });
 }
 function itemCabecalho(node){
-  var f=Math.max(ESCALA_PDF,0.7);
+  var f=Math.max(ESCALA_PDF,0.63);
   var centroX=PDF_M+62*f,centroW=PDF_CW-(62+74)*f;
   var centro=node.querySelector(".centro"),linhas=[],alturaTexto=0;
   var ps=centro?centro.querySelectorAll("p"):[];
@@ -1813,7 +1821,7 @@ function itensTabela(table){
   var itens=[],rows=table.querySelectorAll("tr"),pares=[],i;
   if(rows.length===6)pares=[[0,2],[4,3],[1,5]];
   else for(i=0;i<rows.length;i+=2)pares.push(rows[i+1]?[i,i+1]:[i]);
-  var size=8.9*ESCALA_PDF,leading=11.4*ESCALA_PDF;
+  var size=8.9*ESCALA_PDF,leading=10.7*ESCALA_PDF;
   pares.forEach(function(par){
     var celulas=[];
     par.forEach(function(ri){
@@ -1850,7 +1858,7 @@ function coletarItens(){
       else if(el.tagName==="TABLE"){add(itensTabela(el));}
       else if(el.tagName==="H3"){
         ultimoTitulo=el.textContent||"";
-        add(itensTexto(segmentosDe(el,true,COR_BORDA,[]),{size:10.6,leading:13.2,spaceBefore:ctx.bg?6:8,
+        add(itensTexto(segmentosDe(el,true,COR_BORDA,[]),{size:10.6,leading:12.5,spaceBefore:ctx.bg?6:8,
           keepNext:true,bg:ctx.bg,sublinhar:"clara"}));
       }
       else if(el.tagName==="P"){
@@ -1897,14 +1905,14 @@ function coletarItens(){
   return itens;
 }
 function alturaFinal(itens){
-  var y=PDF_M;
+  var y=PDF_MT;
   for(var i=0;i<itens.length;i++){
     y+=(i===0?0:itens[i].spaceBefore)+itens[i].height;
   }
   return y;
 }
 function paginar(itens){
-  var y=PDF_M;
+  var y=PDF_MT;
   for(var i=0;i<itens.length;i++){
     var espaco=(i===0)?0:itens[i].spaceBefore;
     itens[i].y=y+espaco;
@@ -1974,8 +1982,8 @@ function opsItem(item,imagens){
     var dy=topoPdf-5;
     ops.push(corPdf(COR_BORDA)+" RG 2 w "+PDF_M+" "+dy.toFixed(2)+" m "+(PDF_W-PDF_M)+" "+dy.toFixed(2)+" l S");
   }else if(item.tipo==="assinatura"){
-    var ay=topoPdf-item.height+4,x1=PDF_M+(PDF_CW-300)/2;
-    ops.push("0.2 0.2 0.2 RG 0.8 w "+x1.toFixed(2)+" "+ay.toFixed(2)+" m "+(x1+300).toFixed(2)+" "+ay.toFixed(2)+" l S");
+    var ay=topoPdf-item.height+4,x1=PDF_M+(PDF_CW-270)/2;
+    ops.push("0.2 0.2 0.2 RG 0.8 w "+x1.toFixed(2)+" "+ay.toFixed(2)+" m "+(x1+270).toFixed(2)+" "+ay.toFixed(2)+" l S");
   }else if(item.tipo==="linha-tabela"){
     var yBase=topoPdf-item.height,xCel=PDF_M;
     item.celulas.forEach(function(cel){
@@ -2008,8 +2016,12 @@ function opsItem(item,imagens){
 }
 function opsPagina(itens,imagens,numPagina,totalPaginas){
   var ops=[];
-  ops.push(corPdf(COR_BORDA)+" RG 2.6 w 14 14 "+(PDF_W-28)+" "+(PDF_H-28)+" re S");
-  ops.push(corPdf(COR_BORDA)+" RG 0.9 w 19.5 19.5 "+(PDF_W-39)+" "+(PDF_H-39)+" re S");
+  /* Borda colorida completa em volta do plano, afastada das beiras do
+     papel pela margem branca de recorte. */
+  ops.push(corPdf(COR_BORDA)+" RG 2.4 w "+PDF_BORDA_X+" "+PDF_BORDA_Y+" "+
+    (PDF_W-PDF_BORDA_X*2)+" "+(PDF_H-PDF_BORDA_Y*2)+" re S");
+  ops.push(corPdf(COR_BORDA)+" RG 0.85 w "+(PDF_BORDA_X+5.5)+" "+(PDF_BORDA_Y+5.5)+" "+
+    (PDF_W-(PDF_BORDA_X+5.5)*2)+" "+(PDF_H-(PDF_BORDA_Y+5.5)*2)+" re S");
   var i=0;
   while(i<itens.length){
     if(!itens[i].bg){i++;continue;}
@@ -2021,10 +2033,11 @@ function opsPagina(itens,imagens,numPagina,totalPaginas){
     i=j+1;
   }
   itens.forEach(function(item){ops=ops.concat(opsItem(item,imagens));});
-  /* Numeração discreta da folha, conforme a ABNT. */
+  /* Numeração discreta da folha, conforme a ABNT, dentro da borda para
+     continuar no plano depois do recorte. */
   var rotuloPagina=String(numPagina);
   ops=ops.concat(opsPecas([{t:rotuloPagina,b:false,c:"#666666"}],
-    PDF_W-26-larguraTexto(rotuloPagina,false,7.5),23,7.5));
+    PDF_W-PDF_BORDA_X-12-larguraTexto(rotuloPagina,false,7.5),PDF_BORDA_Y+9,7.5));
   return ops.join("\n");
 }
 function bytesLatim(s){
@@ -2208,8 +2221,8 @@ function prepararImagensPdf(){
 }
 function gerarPdfSync(){
   var imagens=IMAGENS_PDF||[null,null];
-  var limite=PDF_H-PDF_M+2,escala=1,itens=null,cabe=false;
-  for(escala=1;escala>=0.5;escala-=0.03){
+  var limite=PDF_H-PDF_MT+2,escala=1,itens=null,cabe=false;
+  for(escala=1;escala>=0.5;escala-=0.01){
     ESCALA_PDF=Math.round(escala*100)/100;
     itens=coletarItens();
     if(alturaFinal(itens)<=limite){cabe=true;break;}
@@ -2217,7 +2230,7 @@ function gerarPdfSync(){
   var tentativas=0;
   while(!cabe&&tentativas<30){
     var fim=alturaFinal(itens);
-    ESCALA_PDF*=Math.min(0.96,Math.max(0.5,((PDF_H-PDF_M*2)/(fim-PDF_M))*0.985));
+    ESCALA_PDF*=Math.min(0.96,Math.max(0.5,((PDF_H-PDF_MT*2)/(fim-PDF_MT))*0.985));
     itens=coletarItens();
     cabe=alturaFinal(itens)<=limite;
     tentativas++;
